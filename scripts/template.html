@@ -3,26 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ポケカ自主大会サーチ — 全国の自主大会をまとめて探す</title>
-<meta name="description" content="Twitterに散らばっているポケモンカードの自主大会情報を自動で集めて、日付・地域・景品から探せるようにした非公式のまとめサイトです。">
+<title>ポケカ自主大会サーチ — 全国のポケカ大会を今週末・地域・景品から探す</title>
+<meta name="description" content="全国のポケモンカード（ポケカ）の自主大会・ショップ大会を毎時自動で集めて、今週末・都道府県・景品（BOX争奪など）からすぐ探せる非公式のまとめサイトです。">
+<link rel="canonical" href="https://pokeca-navi.win/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="ポケカ自主大会サーチ">
-<meta property="og:description" content="全国のポケカ自主大会を、日付・地域・景品からまとめて探せます。">
+<meta property="og:title" content="ポケカ自主大会サーチ — 全国のポケカ大会をまとめて探す">
+<meta property="og:description" content="全国のポケカ大会を、今週末・地域・景品からまとめて探せます。毎時自動更新。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://pokeca-navi.win/">
+<meta property="og:site_name" content="ポケカ自主大会サーチ">
+<meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ポケカ自主大会サーチ","url":"https://pokeca-navi.win/","inLanguage":"ja"}
+</script>
 
 <!-- ===== アクセス計測 =====================================================
      どちらか（または両方）にIDを入れるだけで有効になる。空のままなら何も読み込まない。
 
-     ・cloudflareToken … Cloudflare Web Analytics のトークン。
+     ・cloudflareToken … Cloudflare Web Analytics のトークン（おすすめ）。
          Cookieを使わないので、同意バナーが要らず、表示速度もほぼ落ちない。
-         取り方: Cloudflareに無料登録 → Analytics & Logs → Web Analytics →
-                 「Add a site」で https://yusukemori87.github.io/pokeca-taikai/ を登録 →
-                 表示される token の値をここに貼る。
+         取り方: Cloudflare → Web Analytics → 「Add a site」で pokeca-navi.win を登録 →
+                 表示されるコードの中の  "token": "ここの英数字"  をコピーして下の "" の間に貼る。
+         ※ DNSのオレンジ雲（Proxy）には絶対にしない。グレー雲のまま、この手動コードで動く。
+         ※ このトークンはページに載る前提の値なので、秘密情報ではない。
      ・ga4 … Google アナリティクス4 の測定ID（G-から始まる）。
          「どの大会がクリックされたか」まで取れる代わりに、Cookieを使うので
-         プライバシーポリシーの掲載が必要になる。
+         プライバシーポリシーの書き換えが必要になる。
      ====================================================================== -->
 <script>
   window.ANALYTICS = { cloudflareToken: "", ga4: "" };
@@ -144,8 +153,48 @@
 
   /* ---------- 見出し ---------- */
   .lead{padding:14px 0 2px}
+  .lead h1{margin:0 0 4px; font-size:16.5px; font-weight:800; line-height:1.45; letter-spacing:.01em}
+  .lead h1 em{font-style:normal; color:var(--accent)}
   .lead p{margin:0; font-size:13px; color:var(--tx-dim); line-height:1.6}
   .lead .meta{margin-top:7px; font-size:12px; color:var(--tx-dim)}
+  /* 数字は「ちゃんと動いているサイトか」を一瞬で判断してもらうためのもの */
+  .stats{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .stats span{font-size:11.5px; color:var(--tx-mid); background:var(--card); border:1px solid var(--line-soft);
+    padding:3px 9px; border-radius:999px; white-space:nowrap}
+  .stats b{color:var(--tx); font-size:13px; margin-right:2px}
+  .stats .live::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--good); margin-right:6px; vertical-align:1px}
+  /* 2回目以降の訪問（スマホ）は説明文を畳んで、一覧を1枚でも多く見せる */
+  @media (max-width:899px){
+    body.returning .lead h1, body.returning .lead > p{display:none}
+    body.returning .stats{margin-top:0}
+  }
+  .banner.new{background:var(--accent-soft); color:var(--tx); border-color:color-mix(in srgb, var(--accent) 30%, transparent);
+    display:flex; align-items:center; gap:10px}
+  .banner.new button{margin-left:auto; flex:0 0 auto; background:var(--accent); color:#fff; border:none;
+    border-radius:999px; padding:7px 13px; font-weight:800; font-size:12.5px; cursor:pointer; min-height:34px}
+
+  /* ---------- いま何で絞っているか（景品ありが初期ONなので、それを必ず見せる） ---------- */
+  .status{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin:12px 0 -8px;
+    font-size:12.5px; color:var(--tx-mid)}
+  .status .cond{font-weight:700; color:var(--tx)}
+  .status .of{color:var(--tx-dim)}
+  .status button{background:none; border:1px solid var(--line); color:var(--accent); font-weight:700;
+    font-size:12px; border-radius:999px; padding:5px 11px; cursor:pointer; min-height:30px}
+
+  .toast{position:fixed; left:50%; bottom:calc(84px + var(--safe-b)); transform:translateX(-50%);
+    z-index:60; background:var(--tx); color:var(--bg); font-size:13px; font-weight:700;
+    padding:10px 16px; border-radius:999px; box-shadow:var(--shadow); max-width:92vw; text-align:center}
+
+  /* ---------- 友だちに教える ---------- */
+  .sharebox{margin:26px 0 0; padding:16px; border-radius:var(--r); background:var(--card);
+    border:1px solid var(--line); text-align:center}
+  .sharebox p{margin:0 0 10px; font-size:13px; color:var(--tx-mid)}
+  .sharebox .row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+  .sharebtn{display:inline-flex; align-items:center; gap:6px; text-decoration:none; cursor:pointer;
+    font-weight:800; font-size:13.5px; border-radius:999px; padding:10px 16px; min-height:44px;
+    border:1px solid var(--line); background:var(--card-hi); color:var(--tx)}
+  .sharebtn.x{background:#111; color:#fff; border-color:#111}
   .banner{
     margin:12px 0 0; padding:10px 12px; border-radius:11px; font-size:12.5px;
     background:var(--warm-soft); color:var(--warm); border:1px solid color-mix(in srgb, var(--warm) 26%, transparent);
@@ -166,6 +215,14 @@
     padding:13px 14px; margin-bottom:9px; box-shadow:var(--shadow);
   }
   .card:active{transform:scale(.995); border-color:var(--accent)}
+  /* 「気になる」保存ボタン。カード右上に置き、タイトルとは重ならないよう余白をとる */
+  .favbtn{position:absolute; top:6px; right:6px; width:44px; height:44px; border:none; background:none;
+    cursor:pointer; display:grid; place-items:center; border-radius:12px}
+  .favbtn svg{width:22px; height:22px; fill:none; stroke:var(--tx-dim); stroke-width:1.8; stroke-linejoin:round}
+  .favbtn[aria-pressed="true"] svg{fill:var(--warm); stroke:var(--warm)}
+  .card .ctitle{padding-right:34px}
+  .newtag{display:inline-block; vertical-align:2px; margin-right:6px; font-size:10.5px; font-weight:800;
+    letter-spacing:.04em; color:#fff; background:var(--good); padding:1px 7px; border-radius:6px}
   .ctitle{margin:0 0 7px; font-size:15.5px; font-weight:700; line-height:1.45;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .facts{display:flex; flex-wrap:wrap; gap:5px 6px; margin:0}
@@ -332,7 +389,9 @@
     .topbox .lead{flex:1 1 auto; order:1}
     .topbox .searchwrap{order:2; flex:0 0 300px; padding-top:2px}
     .lead{padding:2px 0 0}
+    .lead h1{font-size:21px}
     .lead p{font-size:13px; max-width:56ch}
+    .toast{bottom:28px}
     .sheethead{padding:10px 16px 0}
     .fgroup{margin:10px 0 0}
     .sheet .chip{font-size:12.5px; padding:7px 12px; min-height:32px}
@@ -373,13 +432,18 @@
   <!-- 地域は一番よく使う絞り込みなので、シートを開かずに切り替えられる場所に置く -->
   <div class="quickrow region" id="quickRegionRow"></div>
   <div class="quickrow pref" id="quickPrefRow" hidden></div>
+  <!-- 初めての人が最初に押すもの（近く・今週末・景品）を左端に寄せる。
+       右へスクロールしないと見えない位置に、初期ONの「景品あり」を置かない。 -->
   <div class="quickrow" id="quickRow">
-    <select class="chipsel prefsel" id="quickPref" aria-label="都道府県"><option value="">都道府県</option></select>
-    <button class="chip" data-range="custom" aria-pressed="false">📅 日付</button>
-    <button class="chip" data-range="all" aria-pressed="true">すべて</button>
+    <button class="chip nearbtn" type="button" aria-pressed="false">📍 近く</button>
     <button class="chip" data-range="weekend" aria-pressed="false">今週末</button>
-    <button class="chip" data-range="14" aria-pressed="false">2週間以内</button>
     <button class="chip" data-toggle="prize" aria-pressed="true">🎁 景品あり</button>
+    <button class="chip" data-toggle="fresh" aria-pressed="false">🆕 新着</button>
+    <button class="chip favchip" data-toggle="fav" aria-pressed="false" hidden>★ 保存<span class="n favn"></span></button>
+    <button class="chip" data-range="14" aria-pressed="false">2週間以内</button>
+    <button class="chip" data-range="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-range="custom" aria-pressed="false">📅 日付</button>
+    <select class="chipsel prefsel" id="quickPref" aria-label="都道府県"><option value="">都道府県</option></select>
     <button class="chip" data-toggle="jishuOnly" aria-pressed="false">自主大会のみ</button>
   </div>
   <div class="quickrow qdates" id="quickDateRow" hidden>
@@ -396,8 +460,10 @@
   </div>
 
   <section class="lead">
-    <p>Twitterに散らばっている全国のポケカ自主大会を自動で集めています。主催者をフォローしていなくても見つかります。</p>
-    <div class="meta"><span id="updated"></span> <span id="total"></span></div>
+    <h1>全国のポケカ大会を、<em>今週末・地域・景品</em>からすぐ探せる</h1>
+    <p>XとTonamelに散らばった大会情報を毎時自動で集めています。主催者をフォローしていなくても見つかります。</p>
+    <div class="stats"><span><b id="statEvents">0</b>大会</span><span><b id="statPrefs">0</b>都道府県</span><span class="live" id="updated">毎時更新</span></div>
+    <div class="banner new" id="returnBanner" hidden><span id="returnText"></span><button type="button" id="returnBtn">見る</button></div>
     <div class="banner" id="sampleBanner" hidden><b>これはサンプルデータです。</b> 実データを取り込むと、ここに実際の大会が並びます。</div>
     <div class="banner" id="coverageBanner" hidden></div>
   </section>
@@ -439,6 +505,8 @@
       <div class="fwrap" id="toggleRow">
         <button class="chip" data-toggle="prize" aria-pressed="true">🎁 景品あり</button>
         <button class="chip" data-toggle="jishuOnly" aria-pressed="false">自主大会のみ</button>
+        <button class="chip" data-toggle="fresh" aria-pressed="false">🆕 新着</button>
+        <button class="chip favchip" data-toggle="fav" aria-pressed="false" hidden>★ 保存<span class="n favn"></span></button>
       </div>
     </div>
     <div class="fgroup">
@@ -459,11 +527,21 @@
 
   <div class="ad" id="adTop"></div>
 
+  <div class="status" id="status"></div>
   <main id="list"></main>
   <button class="more" id="moreBtn" hidden>もっと見る</button>
   <div class="sentinel" id="sentinel"></div>
 
   <div class="ad" id="adBottom"></div>
+
+  <!-- 宣伝はユーザーに手伝ってもらうのがいちばん効く。一覧を見終えた位置に置く -->
+  <section class="sharebox">
+    <p>役に立ったら、ポケカ仲間に教えてください。<br>見る人が増えるほど、載る大会も増えます。</p>
+    <div class="row">
+      <a class="sharebtn x" id="shareX" href="https://x.com/intent/post" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <button class="sharebtn" id="shareLink" type="button">リンクを送る</button>
+    </div>
+  </section>
 
   <section id="keymen">
     <h2 class="sechead">各地のキーマン</h2>
@@ -517,6 +595,7 @@
 function track(name, params){
   if (window.gtag) gtag("event", name, params || {});
 }
+const SITE_URL = "https://pokeca-navi.win/";
 
 const DATA = /*__EVENTS_JSON__*/{"generated_at":null,"events":[]};
 
@@ -542,7 +621,35 @@ const PAGE = 40;                      // 1000件を一気に描くとスマホ�
 const events = (DATA.events || []).slice();
 const organizers = (DATA.organizers || []).slice();
 const KEYMEN_PREVIEW = 6;   // キーマン一覧で地域ごとに最初に見せる人数（残りは「表示」ボタンで開く）
-const state = {q:"", pref:"", fmt:"", range:"all", jishuOnly:false, prize:true, org:null, region:"", from:"", to:""};
+const DEFAULT_STATE = {q:"", pref:"", fmt:"", range:"all", jishuOnly:false, prize:true, fresh:false, fav:false, org:null, region:"", from:"", to:""};
+const state = {...DEFAULT_STATE};
+
+/* ---------- この端末だけに覚えておくもの（サーバーには送らない） ----------
+   ・前回見た地域／都道府県 … 2回目から自分の地域がすぐ出る
+   ・保存した大会（★）      … 「気になる」をあとで見返せる
+   ・前回の訪問時刻          … 「前回から増えた大会」を出す
+   localStorage が使えない環境（プライベートモード等）では何もしないで動く。 */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_){} },
+};
+const favs = new Set(store.get("pk_fav", []));
+// 3時間以上あいたら「別の訪問」とみなす（同じ日に何度か開いても新着が消えないように）
+const visit = (() => {
+  const now = Date.now(), v = store.get("pk_visit", null);
+  let rec;
+  if (!v) rec = {prev:null, last:now};
+  else if (now - v.last > 3*3600*1000) rec = {prev:v.last, last:now};
+  else rec = {prev:v.prev, last:now};
+  store.set("pk_visit", rec);
+  return rec;
+})();
+const GEN_MS = DATA.generated_at ? new Date(DATA.generated_at).getTime() : Date.now();
+const seenMs = e => e.collected_at ? new Date(e.collected_at).getTime() : 0;
+const sincePrev = visit.prev ? (DATA.events || []).filter(e => seenMs(e) > visit.prev).length : 0;
+// 「新着」の基準: 前回の訪問から増えたものがあればそれ、無ければ直近48時間
+const FRESH_CUT = (visit.prev && sincePrev) ? visit.prev : GEN_MS - 48*3600*1000;
+const isNew = e => seenMs(e) > FRESH_CUT;
 let shown = PAGE;
 let lastHits = [];
 
@@ -563,11 +670,15 @@ for (const e of events){
   if (DATA.generated_at){
     const d = new Date(DATA.generated_at);
     const s = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} 更新`;
-    document.getElementById("updated").textContent = s;
+    document.getElementById("updated").textContent = "毎時更新・" + s.replace(" 更新", "");
     document.getElementById("genfoot").textContent = "データ生成: " + s;
   }
-  const nPref = new Set(events.map(e => e.prefecture).filter(Boolean)).size;
-  document.getElementById("total").textContent = `／ ${events.length}大会・${nPref}都道府県`;
+  const nPref = new Set(events.map(e => e.prefecture).filter(p => p && p !== "オンライン")).size;
+  document.getElementById("statEvents").textContent = events.length.toLocaleString();
+  document.getElementById("statPrefs").textContent = nPref;
+
+  // 2回目以降: 説明文を畳む（スマホのみ。CSS側で判定）
+  if (visit.prev) document.body.classList.add("returning");
   if (DATA.sample) document.getElementById("sampleBanner").hidden = false;
   if (DATA.coverage_note){
     const b = document.getElementById("coverageBanner");
@@ -673,7 +784,7 @@ for (const e of events){
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
 
   document.getElementById("resetAll").addEventListener("click", () => {
-    Object.assign(state, {q:"", pref:"", fmt:"", range:"all", jishuOnly:false, prize:true, org:null, region:"", from:"", to:""});
+    Object.assign(state, DEFAULT_STATE);
     document.getElementById("q").value = ""; fsel.value = "";
     setRange("all");
     setRegion("");
@@ -690,13 +801,106 @@ for (const e of events){
     }, {rootMargin:"600px"}).observe(document.getElementById("sentinel"));
   }
 
+  // 「近く」: 位置情報から一番近い県庁所在地の県を選ぶ。位置はこの端末の中だけで使い、どこにも送らない
+  document.querySelectorAll(".nearbtn").forEach(b => b.addEventListener("click", () => {
+    if (!navigator.geolocation){ toast("この端末では現在地が使えません。都道府県を選んでください"); return; }
+    toast("現在地を確認しています…");
+    navigator.geolocation.getCurrentPosition(pos => {
+      const p = nearestPref(pos.coords.latitude, pos.coords.longitude);
+      setPref(p); render();
+      toast(`${p}の大会を表示しています（${lastHits.length}件）`);
+      track("near", {pref: p});
+    }, () => toast("現在地が取れませんでした。地域タブから選んでください"),
+    {timeout:8000, maximumAge:600000});
+  }));
+
+  // シェア（どの地域を見ているかをURLに含めると、受け取った人もその地域から始まる）
+  const shareUrl = () => state.pref ? SITE_URL + "?pref=" + encodeURIComponent(state.pref)
+                     : state.region ? SITE_URL + "?region=" + encodeURIComponent(state.region) : SITE_URL;
+  const shareText = () => `${state.pref || state.region || "全国"}のポケカ大会を、今週末・景品つきで探せるサイト`;
+  document.getElementById("shareX").addEventListener("click", ev => {
+    ev.currentTarget.href = "https://x.com/intent/post?text=" + encodeURIComponent(shareText())
+      + "&url=" + encodeURIComponent(shareUrl()) + "&hashtags=" + encodeURIComponent("ポケカ,ポケカ大会");
+    track("share", {method: "x"});
+  });
+  document.getElementById("shareLink").addEventListener("click", async () => {
+    const url = shareUrl();
+    track("share", {method: navigator.share ? "native" : "copy"});
+    if (navigator.share){ try { await navigator.share({title: document.title, text: shareText(), url}); } catch(_){} return; }
+    try { await navigator.clipboard.writeText(url); toast("リンクをコピーしました"); }
+    catch(_){ prompt("このリンクをコピーしてください", url); }
+  });
+
+  // 地域の初期値: URLの指定 ＞ 前回見た地域 ＞ 全国
+  const qs = new URLSearchParams(location.search);
+  const saved = store.get("pk_place", null);
+  if (qs.get("pref") && prefCount[qs.get("pref")]) setPref(qs.get("pref"));
+  else if (qs.get("region") && REGIONS[qs.get("region")]) setRegion(qs.get("region"));
+  else if (saved && saved.pref && prefCount[saved.pref]) setPref(saved.pref);
+  else if (saved && saved.region && REGIONS[saved.region]) setRegion(saved.region);
+
+  // 2回目以降: 前回から増えた大会を知らせる。いつも見ている地域があれば、その地域の数で言う
+  if (visit.prev && sincePrev){
+    const inPlace = e => (!state.pref || e.prefecture === state.pref) && (!state.region || regionOf(e) === state.region);
+    const nPlace = events.filter(e => seenMs(e) > visit.prev && inPlace(e)).length;
+    const where = (state.pref || state.region) && nPlace ? (state.pref || state.region) + "で" : "全国で";
+    const n = where === "全国で" ? sincePrev : nPlace;
+    const p = new Date(visit.prev);
+    document.getElementById("returnText").innerHTML =
+      `前回（${p.getMonth()+1}/${p.getDate()}）から${esc(where)} <b>${n}件</b> 新しく載りました`;
+    document.getElementById("returnBanner").hidden = false;
+    document.getElementById("returnBtn").addEventListener("click", () => {
+      if (where === "全国で") setRegion("");
+      state.fresh = true; state.prize = false; setRange("all"); syncChips(); render();
+      document.getElementById("returnBanner").hidden = true;
+      track("open_fresh", {n});
+    });
+  }
+
+  updateFavChip();
   renderKeymen();
   render();
 })();
 
+function toast(msg){
+  let t = document.getElementById("toast");
+  if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2600);
+}
+
+// 都道府県庁のおおよその位置（緯度・経度）。県境の近くでは隣の県になることがある
+const PREF_POS = {"北海道":[43.06,141.35],"青森県":[40.82,140.74],"岩手県":[39.70,141.15],"宮城県":[38.27,140.87],"秋田県":[39.72,140.10],"山形県":[38.24,140.36],"福島県":[37.75,140.47],"茨城県":[36.34,140.45],"栃木県":[36.57,139.88],"群馬県":[36.39,139.06],"埼玉県":[35.86,139.65],"千葉県":[35.61,140.12],"東京都":[35.69,139.69],"神奈川県":[35.45,139.64],"新潟県":[37.90,139.02],"富山県":[36.70,137.21],"石川県":[36.59,136.63],"福井県":[36.07,136.22],"山梨県":[35.66,138.57],"長野県":[36.65,138.18],"岐阜県":[35.39,136.72],"静岡県":[34.98,138.38],"愛知県":[35.18,136.91],"三重県":[34.73,136.51],"滋賀県":[35.00,135.87],"京都府":[35.02,135.76],"大阪府":[34.69,135.52],"兵庫県":[34.69,135.18],"奈良県":[34.69,135.83],"和歌山県":[34.23,135.17],"鳥取県":[35.50,134.24],"島根県":[35.47,133.05],"岡山県":[34.66,133.93],"広島県":[34.40,132.46],"山口県":[34.19,131.47],"徳島県":[34.07,134.56],"香川県":[34.34,134.04],"愛媛県":[33.84,132.77],"高知県":[33.56,133.53],"福岡県":[33.61,130.42],"佐賀県":[33.25,130.30],"長崎県":[32.74,129.87],"熊本県":[32.79,130.74],"大分県":[33.24,131.61],"宮崎県":[31.91,131.42],"鹿児島県":[31.56,130.56],"沖縄県":[26.21,127.68]};
+function nearestPref(lat, lng){
+  let best = "東京都", bd = Infinity;
+  for (const [p, [a, b]] of Object.entries(PREF_POS)){
+    const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    if (d < bd){ bd = d; best = p; }
+  }
+  return best;
+}
+
+function updateFavChip(){
+  document.querySelectorAll(".favchip").forEach(c => { c.hidden = !favs.size && !state.fav; });
+  document.querySelectorAll(".favn").forEach(n => n.textContent = favs.size);
+}
+function toggleFav(id, btn){
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  // 終わった大会のIDは溜め込まない
+  const alive = new Set(events.map(e => e.id));
+  store.set("pk_fav", [...favs].filter(x => alive.has(x)));
+  btn.setAttribute("aria-pressed", String(favs.has(id)));
+  updateFavChip();
+  if (favs.has(id)) toast("保存しました（上の「★ 保存」でいつでも見られます）");
+  track("fav", {on: favs.has(id)});
+  if (state.fav && !favs.has(id)) render();
+}
+
+function savePlace(){ store.set("pk_place", {region: state.region, pref: state.pref}); }
+
 function setRegion(r){
   state.region = r; state.pref = "";
-  syncPlace();
+  syncPlace(); savePlace();
   // 選んだタブを画面内に寄せる（横スクロールで隠れたままにしない）
   const active = document.querySelector("#quickRegionRow .chip[aria-pressed='true']");
   if (active && active.scrollIntoView) active.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
@@ -706,7 +910,7 @@ function setRegion(r){
 function setPref(p){
   state.pref = p || "";
   if (state.pref) state.region = PREF_REGION[state.pref] || "";
-  syncPlace();
+  syncPlace(); savePlace();
 }
 // 地域・都道府県まわりの見た目を state にそろえる（上部とシート内の両方）
 function syncPlace(){
@@ -745,6 +949,7 @@ function setRange(r){
 function syncChips(){
   document.querySelectorAll(".chip[data-toggle]").forEach(x =>
     x.setAttribute("aria-pressed", String(!!state[x.dataset.toggle])));
+  updateFavChip();
 }
 
 function setOrg(handle){
@@ -787,6 +992,8 @@ function activeCount(){
   if (state.range !== "all") n++;
   if (state.jishuOnly) n++;
   if (!state.prize) n++;      // 既定がONなので、外していることも「操作した」として数える
+  if (state.fresh) n++;
+  if (state.fav) n++;
   if (state.org) n++;
   return n;
 }
@@ -799,6 +1006,8 @@ function matches(e){
   if (state.fmt && e.format !== state.fmt) return false;
   if (state.jishuOnly && e.kind && e.kind !== "自主大会") return false;
   if (state.prize && !e.prize) return false;
+  if (state.fresh && !isNew(e)) return false;
+  if (state.fav && !favs.has(e.id)) return false;
   if (state.range === "14" && (!e.date || e.date > addDays(14))) return false;
   if (state.range === "custom"){
     if (state.from && (!e.date || e.date < state.from)) return false;
@@ -834,8 +1043,12 @@ function card(e){
   const summary = e.summary ? `<p class="summary">${esc(e.summary)}</p>` : "";
   // Tonamelを使わずXの投稿だけで募集している大会。申込方法は告知ポストで確認してもらう
   const xtag = e.x_only ? `<span class="kindtag xtag" title="Xの告知から自動で読み取った大会です。日時・申込方法は告知ポストで確認してください">X告知</span>` : "";
+  const on = favs.has(e.id);
+  const fav = `<button class="favbtn" type="button" data-fav="${esc(e.id)}" aria-pressed="${on}" aria-label="この大会を保存">`
+    + `<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>`;
+  const nw = isNew(e) ? `<span class="newtag">NEW</span>` : "";
   return `<a class="card" href="${esc(e.url)}" target="_blank" rel="noopener">
-    <h3 class="ctitle">${esc(e.title)}</h3>
+    ${fav}<h3 class="ctitle">${nw}${esc(e.title)}</h3>
     <div class="facts">${facts.join("")}</div>
     ${prize}${summary}
     <div class="cfoot">${xtag}${kind}${org ? `<span class="orgname-s">${org}</span>` : ""}${orgBtn}<span class="go">${e.x_only ? "Xの告知を見る →" : "Tonamelで見る →"}</span></div>
@@ -894,9 +1107,12 @@ function renderKeymen(){
 /* ---------- 描画 ---------- */
 function render(){
   lastHits = events.filter(matches);
-  track("filter", {region: state.region || "全国", range: state.range,
-                   prize: state.prize, hits: lastHits.length});
+  // 検索欄の1文字ごとに送らないよう、操作が落ち着いてから1回だけ記録する
+  clearTimeout(render._t);
+  render._t = setTimeout(() => track("filter", {region: state.region || "全国", range: state.range,
+                   prize: state.prize, hits: lastHits.length}), 1200);
   shown = PAGE;
+  renderStatus();
   const n = activeCount();
   const badge = document.getElementById("activeN");
   badge.textContent = n; badge.hidden = !n;
@@ -904,6 +1120,33 @@ function render(){
   document.getElementById("countPc").innerHTML = `<b>${lastHits.length}</b>件`;
   document.getElementById("sheetCount").textContent = lastHits.length;
   paint();
+}
+
+/* いま何で絞っているかを一覧の上に1行で出す。
+   初期状態は「景品あり」がONなので、全件ではないことを最初の人にも分かるようにする */
+function renderStatus(){
+  const RANGE = {weekend:"今週末", "14":"2週間以内", custom:"日付指定"};
+  const c = [];
+  if (state.pref) c.push(state.pref); else if (state.region) c.push(state.region);
+  if (RANGE[state.range]) c.push(RANGE[state.range]);
+  if (state.prize) c.push("🎁景品あり");
+  if (state.fresh) c.push("🆕新着");
+  if (state.fav) c.push("★保存");
+  if (state.jishuOnly) c.push("自主大会のみ");
+  if (state.fmt) c.push(state.fmt);
+  if (state.org) c.push("主催: " + (document.getElementById("orgFilterName").textContent || ""));
+  if (state.q) c.push(`「${state.q}」`);
+  const el = document.getElementById("status");
+  if (!c.length){ el.innerHTML = `<span class="of">全${events.length.toLocaleString()}件を表示中</span>`; return; }
+  const onlyPrize = c.length === 1 && state.prize;
+  el.innerHTML = `<span class="cond">${c.map(esc).join("・")}</span>`
+    + `<span class="of">${lastHits.length.toLocaleString()}件 ／ 全${events.length.toLocaleString()}件</span>`
+    + (state.prize ? `<button type="button" id="stPrize">景品なしも見る</button>` : "")
+    + (!onlyPrize ? `<button type="button" id="stClear">条件をクリア</button>` : "");
+  const sp = document.getElementById("stPrize");
+  if (sp) sp.addEventListener("click", () => { state.prize = false; syncChips(); render(); });
+  const sc = document.getElementById("stClear");
+  if (sc) sc.addEventListener("click", () => document.getElementById("resetAll").click());
 }
 
 function paint(){
@@ -954,6 +1197,9 @@ function paint(){
   }));
 
   // カード内のボタンはリンクより優先させる
+  list.querySelectorAll("[data-fav]").forEach(b => b.addEventListener("click", ev => {
+    ev.preventDefault(); ev.stopPropagation(); toggleFav(b.dataset.fav, b);
+  }));
   list.querySelectorAll("[data-org]").forEach(b => b.addEventListener("click", ev => {
     ev.preventDefault(); ev.stopPropagation(); setOrg(b.dataset.org);
   }));
