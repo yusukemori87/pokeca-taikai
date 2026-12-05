@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-05T15:00:46.120902+09:00",
-  "count": 2423,
+  "generated_at": "2026-12-05T17:12:57.021099+09:00",
+  "count": 2426,
   "horizon": "2027-03-10",
   "by_prefecture": {
     "東京都": 689,
     "福岡県": 122,
     "大阪府": 119,
-    "千葉県": 115,
+    "千葉県": 116,
     "愛知県": 111,
     "茨城県": 108,
     "宮城県": 106,
-    "オンライン": 99,
+    "オンライン": 100,
     "岡山県": 97,
     "静岡県": 86,
     "京都府": 81,
@@ -19,7 +19,7 @@
     "北海道": 60,
     "埼玉県": 58,
     "三重県": 56,
-    "不明": 52,
+    "不明": 53,
     "福島県": 49,
     "青森県": 40,
     "神奈川県": 30,
@@ -400,8 +400,8 @@
       "announced_by": null,
       "organizer_name": "ブックオフじゃんぼスクエア香芝店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:10.348918+09:00",
-      "collected_at": "2026-12-05T14:27:10.349142+09:00"
+      "tweeted_at": "2026-12-05T15:23:52.876195+09:00",
+      "collected_at": "2026-12-05T15:23:52.876382+09:00"
     },
     {
       "id": "tX5iT",
@@ -1150,8 +1150,8 @@
       "announced_by": null,
       "organizer_name": "らぐなろっくゲーミング",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:07.728647+09:00",
-      "collected_at": "2026-12-05T14:27:07.729054+09:00"
+      "tweeted_at": "2026-12-05T15:23:48.309062+09:00",
+      "collected_at": "2026-12-05T15:23:48.309405+09:00"
     },
     {
       "id": "fg0Jd",
@@ -1925,8 +1925,8 @@
       "announced_by": null,
       "organizer_name": "ブックオフトレカ札幌南2条店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:51.698666+09:00",
-      "collected_at": "2026-12-05T14:26:51.727551+09:00"
+      "tweeted_at": "2026-12-05T15:23:30.003927+09:00",
+      "collected_at": "2026-12-05T15:23:30.018518+09:00"
     },
     {
       "id": "EZoSl",
@@ -1950,8 +1950,8 @@
       "announced_by": null,
       "organizer_name": "トレカショップOceanうるま店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:54.384734+09:00",
-      "collected_at": "2026-12-05T14:26:54.384945+09:00"
+      "tweeted_at": "2026-12-05T15:23:32.496743+09:00",
+      "collected_at": "2026-12-05T15:23:32.496925+09:00"
     },
     {
       "id": "WesW2",
@@ -1975,8 +1975,8 @@
       "announced_by": null,
       "organizer_name": "晴れる屋2 大宮店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:58.551731+09:00",
-      "collected_at": "2026-12-05T14:26:58.552426+09:00"
+      "tweeted_at": "2026-12-05T15:23:36.171290+09:00",
+      "collected_at": "2026-12-05T15:23:36.171850+09:00"
     },
     {
       "id": "N8Osb",
@@ -2700,8 +2700,33 @@
       "announced_by": null,
       "organizer_name": "らぐなろっくゲーミング",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:02.599314+09:00",
-      "collected_at": "2026-12-05T14:27:02.599629+09:00"
+      "tweeted_at": "2026-12-05T15:23:40.306432+09:00",
+      "collected_at": "2026-12-05T15:23:40.306675+09:00"
+    },
+    {
+      "id": "igaG7",
+      "title": "GOODGAME@流山おおたかの森のイベント",
+      "url": "https://tonamel.com/competition/igaG7",
+      "date": "2026-12-05",
+      "start_time": "15:00",
+      "prefecture": "千葉県",
+      "venue": null,
+      "address": null,
+      "online": false,
+      "fee": null,
+      "capacity": 32,
+      "prize": null,
+      "format": "その他",
+      "kind": "自主大会",
+      "organizer_url": "https://tonamel.com/organization/nwQyF",
+      "summary": "GOODGAME@流山おおたかの森のイベント - Tonamel",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "GOODGAME@流山おおたかの森",
+      "pv": 7,
+      "tweeted_at": "2026-12-05T15:23:45.692389+09:00",
+      "collected_at": "2026-12-05T15:23:45.692520+09:00"
     },
     {
       "id": "qfb2C",
@@ -2725,8 +2750,8 @@
       "announced_by": null,
       "organizer_name": "TOREKA PALETTE山口防府駅前店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:09.041827+09:00",
-      "collected_at": "2026-12-05T14:27:09.042817+09:00"
+      "tweeted_at": "2026-12-05T15:23:49.881059+09:00",
+      "collected_at": "2026-12-05T15:23:49.881858+09:00"
     },
     {
       "id": "xLO8c",
@@ -2750,8 +2775,8 @@
       "announced_by": null,
       "organizer_name": "晴れる屋2 大宮店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:11.666754+09:00",
-      "collected_at": "2026-12-05T14:27:11.667478+09:00"
+      "tweeted_at": "2026-12-05T15:23:54.144799+09:00",
+      "collected_at": "2026-12-05T15:23:54.145393+09:00"
     },
     {
       "id": "PSaV1",
@@ -3050,8 +3075,58 @@
       "announced_by": null,
       "organizer_name": "The トレカ小倉本店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:57.262620+09:00",
-      "collected_at": "2026-12-05T14:26:57.264096+09:00"
+      "tweeted_at": "2026-12-05T15:23:34.964508+09:00",
+      "collected_at": "2026-12-05T15:23:34.965653+09:00"
+    },
+    {
+      "id": "dgOIx",
+      "title": "ジュニアリーグ",
+      "url": "https://tonamel.com/competition/dgOIx",
+      "date": "2026-12-05",
+      "start_time": "16:00",
+      "prefecture": "オンライン",
+      "venue": null,
+      "address": null,
+      "online": true,
+      "fee": null,
+      "capacity": 8,
+      "prize": null,
+      "format": "その他",
+      "kind": "ショップ主催",
+      "organizer_url": "https://tonamel.com/organization/91cSc",
+      "summary": "ジュニアリーグ - Tonamel",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "トレジャーボックス伊勢崎店",
+      "pv": 7,
+      "tweeted_at": "2026-12-05T15:23:41.601318+09:00",
+      "collected_at": "2026-12-05T15:23:41.601469+09:00"
+    },
+    {
+      "id": "s5GVm",
+      "title": "トレカショップSHIMIZUYAのイベント",
+      "url": "https://tonamel.com/competition/s5GVm",
+      "date": "2026-12-05",
+      "start_time": "16:00",
+      "prefecture": null,
+      "venue": null,
+      "address": null,
+      "online": false,
+      "fee": null,
+      "capacity": 32,
+      "prize": null,
+      "format": "その他",
+      "kind": "ショップ主催",
+      "organizer_url": "https://tonamel.com/organization/qyIVB",
+      "summary": "トレカショップSHIMIZUYAのイベント - Tonamel",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "トレカショップSHIMIZUYA",
+      "pv": 7,
+      "tweeted_at": "2026-12-05T15:23:51.370719+09:00",
+      "collected_at": "2026-12-05T15:23:51.370908+09:00"
     },
     {
       "id": "rO9Pg",
@@ -3675,8 +3750,8 @@
       "announced_by": null,
       "organizer_name": "らぐなろっくゲーミング",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:05.156254+09:00",
-      "collected_at": "2026-12-05T14:27:05.156689+09:00"
+      "tweeted_at": "2026-12-05T15:23:44.080873+09:00",
+      "collected_at": "2026-12-05T15:23:44.081222+09:00"
     },
     {
       "id": "8A9Xr",
@@ -3925,8 +4000,8 @@
       "announced_by": null,
       "organizer_name": "晴れる屋2 大宮店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:12.915892+09:00",
-      "collected_at": "2026-12-05T14:27:12.916666+09:00"
+      "tweeted_at": "2026-12-05T15:23:55.752478+09:00",
+      "collected_at": "2026-12-05T15:23:55.753099+09:00"
     },
     {
       "id": "6VcyW",
@@ -4308,8 +4383,8 @@
       "announced_by": null,
       "organizer_name": "せいはCL",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:01.254983+09:00",
-      "collected_at": "2026-12-05T14:27:01.259213+09:00"
+      "tweeted_at": "2026-12-05T15:23:39.022448+09:00",
+      "collected_at": "2026-12-05T15:23:39.025703+09:00"
     },
     {
       "id": "z0KH5",
@@ -4460,8 +4535,8 @@
       "announced_by": null,
       "organizer_name": "TSUTAYA光吉店公式大会用",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:53.007304+09:00",
-      "collected_at": "2026-12-05T14:26:53.007953+09:00"
+      "tweeted_at": "2026-12-05T15:23:31.287774+09:00",
+      "collected_at": "2026-12-05T15:23:31.288291+09:00"
     },
     {
       "id": "KgwYz",
@@ -4485,8 +4560,8 @@
       "announced_by": null,
       "organizer_name": "TSUTAYA光吉店公式大会用",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:55.703859+09:00",
-      "collected_at": "2026-12-05T14:26:55.704211+09:00",
+      "tweeted_at": "2026-12-05T15:23:33.759006+09:00",
+      "collected_at": "2026-12-05T15:23:33.759324+09:00",
       "prefecture_inferred": true
     },
     {
@@ -18198,8 +18273,8 @@
       "announced_by": null,
       "organizer_name": "串将軍杯",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:03.910035+09:00",
-      "collected_at": "2026-12-05T14:27:03.910650+09:00"
+      "tweeted_at": "2026-12-05T15:23:42.836976+09:00",
+      "collected_at": "2026-12-05T15:23:42.837465+09:00"
     },
     {
       "id": "khITz",
@@ -18223,8 +18298,8 @@
       "announced_by": null,
       "organizer_name": "串将軍杯",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:27:06.410255+09:00",
-      "collected_at": "2026-12-05T14:27:06.410851+09:00"
+      "tweeted_at": "2026-12-05T15:23:46.976369+09:00",
+      "collected_at": "2026-12-05T15:23:46.976844+09:00"
     },
     {
       "id": "gp3PC",
@@ -37829,7 +37904,7 @@
     },
     {
       "id": "ZbmQv",
-      "title": "12月開催 30thスペシャルメダルグランプリinブックオフ大和高田店",
+      "title": "12月開催 30th CELEBRATIONスペシャルメダルグランプリ",
       "url": "https://tonamel.com/competition/ZbmQv",
       "date": "2026-12-20",
       "start_time": "14:30",
@@ -37849,8 +37924,8 @@
       "announced_by": null,
       "organizer_name": "ブックオフ大和高田店",
       "pv": 7,
-      "tweeted_at": "2026-12-05T14:26:59.866268+09:00",
-      "collected_at": "2026-12-05T14:26:59.866672+09:00"
+      "tweeted_at": "2026-12-05T15:23:37.663288+09:00",
+      "collected_at": "2026-12-05T15:23:37.663582+09:00"
     },
     {
       "id": "rxFJy",
