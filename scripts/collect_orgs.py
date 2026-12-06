@@ -55,16 +55,42 @@ NOT_AN_ID = {"index", "create", "search", "detail", "edit", "admin", "login",
 # Nuxtの動的ルート名 "/competition/_competitionId" を拾わないよう英数字のみに限定する
 COMP_RE = re.compile(r"/competition/([A-Za-z0-9]{5,12})")
 ORG_RE = re.compile(r"tonamel\.com/organization/([A-Za-z0-9]{4,12})")
+STATS_PAST = [0]   # 日付で弾いた過去大会の数（ログ用）
+LAST_RAW = [0]     # 直前のページで見えた大会IDの数（過去分を含む）。ページ構造の異常検知に使う
+
+
+# 主催者ページの大会カードには開催日が「2026/12/20(日)」の形で出ている。
+# 2026-12-06 追加: 過去の大会まで全部 pending に積んでいたため、毎時3,000件以上の
+# 過去大会を取りに行き、毎時実行が1時間を超えて打ち切られていた。日付で先に弾く。
+CARD_DATE_RE = re.compile(r"(20\d\d)/(\d{1,2})/(\d{1,2})")
+CARDS_JS = ("els => els.map(e => [e.getAttribute('href') || '', "
+            "(e.innerText || '').slice(0, 300)])")
 
 
 def log(m: str) -> None:
     print(f"[{datetime.now(JST):%H:%M:%S}] {m}", flush=True)
 
 
+def card_dates(page) -> dict[str, str]:
+    """ページ内の大会カードから {大会ID: 'YYYY-MM-DD'} を作る。日付が読めないものは入れない。"""
+    out: dict[str, str] = {}
+    try:
+        cards = page.eval_on_selector_all("a[href*='/competition/']", CARDS_JS)
+    except Exception:  # noqa: BLE001
+        return out
+    for href, text in cards:
+        m = COMP_RE.search(href or "")
+        d = CARD_DATE_RE.search(text or "")
+        if m and d:
+            out[m.group(1)] = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}"
+    return out
+
+
 def org_urls() -> list[str]:
     """掲載済みの大会から主催者ページのURLを集める。よく主催する人を先に回る。"""
     try:
-        events = json.loads((DATA / "events.json").read_text("utf-8"))["events"]
+        doc = json.loads((DATA / "events.json").read_text("utf-8"))
+        events = doc["events"]
     except Exception:  # noqa: BLE001
         return []
     ids: Counter = Counter()
@@ -75,6 +101,23 @@ def org_urls() -> list[str]:
     ranked = [f"https://tonamel.com/organization/{i}" for i, _ in ids.most_common()]
     if not ranked:
         return []
+    if not ROTATE_BY_HOUR and len(ranked) > MAX_ORGS // 2:
+        # 日次・週次: 半分は「よく開催する人」、残り半分は日替わりで「それ以外の全員」。
+        # 以前は毎日同じ上位120人だけを回っていたため、開催の少ない主催者や
+        # 掲載中の大会が一度途切れた主催者の次の大会を、主催者ページ経由では拾えなかった。
+        head = ranked[:MAX_ORGS // 2]
+        registry = doc.get("org_registry") or {}
+        seen = {u.rsplit("/", 1)[1] for u in ranked}
+        extra = sorted((i for i in registry if i not in seen),
+                       key=lambda i: (registry[i], i), reverse=True)
+        tail = ranked[MAX_ORGS // 2:] + [f"https://tonamel.com/organization/{i}" for i in extra]
+        size = MAX_ORGS - len(head)
+        if tail and size > 0:
+            blocks = (len(tail) + size - 1) // size
+            b = datetime.now(JST).toordinal() % blocks
+            log(f"  上位{len(head)}人 ＋ 残り{len(tail)}人を{blocks}日で一巡（今日は第{b + 1}区画）")
+            return head + tail[b * size:(b + 1) * size]
+        return head
     if ROTATE_BY_HOUR and ORG_POOL:
         ranked = ranked[:ORG_POOL]
     if ROTATE_BY_HOUR and len(ranked) > MAX_ORGS:
@@ -88,17 +131,25 @@ def org_urls() -> list[str]:
 
 
 def collect(page, url: str) -> set[str]:
+    """主催者ページから、これから開催される（または日付が読めない）大会IDを返す。"""
     ids: set[str] = set()
+    dates: dict[str, str] = {}
+    today = datetime.now(JST).strftime("%Y-%m-%d")
     try:
         page.goto(url, timeout=20000, wait_until="domcontentloaded")
     except Exception as e:  # noqa: BLE001
         log(f"  読み込み失敗 {url}: {str(e)[:70]}")
+        LAST_RAW[0] = 0
         return ids
     page.wait_for_timeout(2500)
 
     last = -1
     for i in range(MAX_SCROLL):
         ids |= {c for c in COMP_RE.findall(page.content()) if c.lower() not in NOT_AN_ID}
+        dates.update(card_dates(page))
+        # カードは開催日の新しい順。過去の大会が見えたら、それ以上さかのぼる必要はない
+        if dates and min(dates.values()) < today:
+            break
         # 「もっと見る」を探す処理は当たらないと待ち時間だけ食う。
         # 100人以上を巡回するので、増えなくなったときだけ試す。
         if len(ids) == last:
@@ -115,7 +166,11 @@ def collect(page, url: str) -> set[str]:
             break
         last = len(ids)
     ids |= {c for c in COMP_RE.findall(page.content()) if c.lower() not in NOT_AN_ID}
-    return ids
+    dates.update(card_dates(page))
+    LAST_RAW[0] = len(ids)
+    past = {c for c in ids if dates.get(c, "9999") < today}
+    STATS_PAST[0] += len(past)
+    return ids - past
 
 
 def main() -> int:
@@ -152,7 +207,7 @@ def main() -> int:
                 break
             got = collect(page, u)
             done = n
-            if not got:
+            if not LAST_RAW[0]:
                 empty += 1
             all_ids |= got
             if n % 20 == 0:
@@ -161,7 +216,7 @@ def main() -> int:
     urls = urls[:done] if done else urls
 
     log(f"■ 主催者ページから回収した大会ID: {len(all_ids)}件"
-        f"（1件も取れなかった主催者 {empty}/{len(urls)}）")
+        f"（過去の大会 {STATS_PAST[0]}件は除外 / 1件も取れなかった主催者 {empty}/{len(urls)}）")
     # 全滅は「ページ構造が変わった」サイン。黙って0件で終わらせない。
     if empty == len(urls):
         log("  ★異常: すべての主催者ページで0件でした。ページ構造が変わった可能性があります。")

@@ -1272,6 +1272,133 @@ def save_pending(pending: dict[str, dict]) -> None:
     )
 
 
+# ---------------------------------------------------------------- 掲載済みの再確認
+# 2026-12-06 追加。一度取得した大会は二度と取り直していなかったため、
+# 「延期で日付が変わった」「タイトルが変わった」「削除された」が永久に反映されなかった
+# （例: SmRx8 は 12/20 → 2027/1/17 に延期されたのに、サイトは 12/20 のまま）。
+# 掲載中の大会を毎回一部ずつ取り直し、半日ほどで全件を一巡させる。
+#
+# 「どこまで確認したか」をファイルに残すと、毎時実行は中身が変わらないとコミットしないため
+# 進み具合が失われる。そこで時刻だけで区画を決める（collect_orgs.py と同じ考え方）。
+_MODE = os.environ.get("MODE", "full")
+REFRESH_LIMIT = int(os.environ.get(
+    "REFRESH_LIMIT", {"hourly": "150", "deep": "600"}.get(_MODE, "400")))
+REFRESH_TIME_BUDGET = int(os.environ.get(
+    "REFRESH_TIME_BUDGET", {"hourly": "300", "deep": "1500"}.get(_MODE, "900")))
+# 未取得の大会の取得にも時間の上限を置く。上限なしだと、主催者ページから数千件の
+# 過去大会が積まれた日に毎時実行が1時間を超え、次の実行に打ち切られて何も公開されなかった。
+FETCH_TIME_BUDGET = int(os.environ.get(
+    "FETCH_TIME_BUDGET", {"hourly": "1200", "deep": "3600"}.get(_MODE, "2400")))
+# 削除（404）が何回続いたら掲載から外すか。一時的な不調で消さないよう2回以上にする。
+GONE_AFTER = int(os.environ.get("GONE_AFTER", "2"))
+# 未取得の控えが何回404を返したら諦めるか
+PENDING_GIVE_UP = int(os.environ.get("PENDING_GIVE_UP", "5"))
+# 取り直しても動かさない項目（最初に載せた時の記録）。collected_at は NEW 表示に使っている
+KEEP_ON_REFRESH = ("source_tweet_url", "announced_by", "organizer_handle",
+                   "tweeted_at", "collected_at")
+
+
+def fetch_tonamel_status(comp_id: str) -> tuple[int, str, str]:
+    """(HTTPステータス, html, url)。通信エラーは 0。"""
+    url = f"https://tonamel.com/competition/{comp_id}"
+    try:
+        r = requests.get(url, headers=UA, timeout=25)
+        r.encoding = "utf-8"
+        return r.status_code, (r.text if r.status_code == 200 else ""), url
+    except Exception as e:  # noqa: BLE001
+        log(f"  - {comp_id}: 取得失敗 {e}")
+        return 0, "", url
+
+
+def refresh_block(existing: dict[str, dict]) -> list[str]:
+    """今回取り直す大会IDの区画を、時刻（日次・週次は日付）で選ぶ。"""
+    ids = sorted(i for i, e in existing.items()
+                 if not e.get("x_only") and "tonamel.com" in (e.get("url") or ""))
+    if not ids or REFRESH_LIMIT <= 0:
+        return []
+    blocks = (len(ids) + REFRESH_LIMIT - 1) // REFRESH_LIMIT
+    now = datetime.now(JST)
+    tick = int(now.timestamp() // 3600) if _MODE == "hourly" else now.toordinal()
+    b = tick % blocks
+    log(f"■ 掲載中の大会を再確認: 全{len(ids)}件を{blocks}区画に分割 → 第{b + 1}区画")
+    return ids[b * REFRESH_LIMIT:(b + 1) * REFRESH_LIMIT]
+
+
+def refresh_existing(events: dict[str, dict], targets: list[str]) -> None:
+    """掲載中の大会を Tonamel から取り直し、日付・タイトルなどの変更を反映する。"""
+    started = time.monotonic()
+    changed = gone = checked = 0
+    throttled = 0
+    for comp_id in targets:
+        if time.monotonic() - started > REFRESH_TIME_BUDGET:
+            log(f"  再確認は時間の上限({REFRESH_TIME_BUDGET}秒)で切り上げ。残りは次回")
+            break
+        old = events.get(comp_id)
+        if not old:
+            continue
+        status, html, url = fetch_tonamel_status(comp_id)
+        if status == 404:
+            throttled = 0
+            n = int(old.get("gone_count") or 0) + 1
+            if n >= GONE_AFTER:
+                events.pop(comp_id, None)
+                gone += 1
+                log(f"  削除された大会を外す: {comp_id} {(old.get('title') or '')[:30]}")
+            else:
+                old["gone_count"] = n
+            time.sleep(1.0)
+            continue
+        if status != 200:
+            # 202/429/5xx は混雑・制限のサイン。消さずに、続くようなら今回はやめる
+            throttled += 1
+            if throttled >= 3:
+                log(f"  Tonamel が混雑しているようなので再確認を中断（HTTP {status}）")
+                break
+            time.sleep(5.0)
+            continue
+        throttled = 0
+        checked += 1
+        tw = {"url": old.get("source_tweet_url"),
+              "createdAt": old.get("tweeted_at") or "",
+              "author": {"userName": old.get("announced_by") or old.get("organizer_handle"),
+                         "name": old.get("organizer_name")}}
+        new = build_event(comp_id, html, url, tw)
+        for k in KEEP_ON_REFRESH:
+            if k in old:
+                new[k] = old[k]
+        # 年なし表記の年推定がずれないよう、取り直しでも元の告知日時を基準にする。
+        # 日付そのものは JSON-LD（Tonamel が持つ正式な開催日）が優先される。
+        if not new.get("organizer_name") and old.get("organizer_name"):
+            new["organizer_name"] = old["organizer_name"]
+        keys = ("date", "start_time", "title", "venue", "prefecture", "fee",
+                "capacity", "prize", "format", "kind")
+        if any(new.get(k) != old.get(k) for k in keys if new.get(k) is not None or k == "date"):
+            if new.get("date") != old.get("date"):
+                log(f"  日付が変わった: {comp_id} {old.get('date')} → {new.get('date')} "
+                    f"{(new.get('title') or '')[:30]}")
+            changed += 1
+        # 都道府県が取れなかったときは、前回の推定を残す（後段でも推定し直す）
+        if not new.get("prefecture") and old.get("prefecture"):
+            new["prefecture"] = old["prefecture"]
+            if old.get("prefecture_inferred"):
+                new["prefecture_inferred"] = True
+        events[comp_id] = new
+        time.sleep(1.0)
+    STATS["refresh_checked"] = checked
+    STATS["refresh_changed"] = changed
+    STATS["refresh_gone"] = gone
+    log(f"■ 再確認 {checked}件 / 変更あり {changed}件 / 削除で外した {gone}件")
+
+
+def load_org_registry() -> dict[str, str]:
+    """過去に掲載した主催者(Tonamel organization ID) → 最後に見た日。
+    掲載中の大会が無くなった主催者も、次の大会を拾えるよう覚えておく。"""
+    try:
+        return dict(json.loads(OUT_PATH.read_text("utf-8")).get("org_registry") or {})
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 # ---------------------------------------------------------------- Xの告知だけの大会
 # 自主大会の多くは Tonamel を使わず、Xの投稿だけで参加者を募集する。
 # キーマンの告知ツイートから日付・会場・参加費を読み取り、「X告知」として掲載する。
@@ -1605,17 +1732,35 @@ def main() -> int:
 
     log("■ Tonamel の大会ページから詳細を取得します")
     ok = miss = 0
-    for i, (comp_id, tw) in enumerate(list(id_to_tweet.items()), 1):
+    # Xで見つけたもの → 公開一覧 → 主催者ページ の順に処理する。
+    # 時間の上限で打ち切られても、確度の高いものから載るようにするため。
+    _prio = {None: 0, "tonamel_public": 1, "tonamel_org": 2}
+    work = sorted(id_to_tweet.items(), key=lambda kv: _prio.get(kv[1].get("_source"), 1))
+    fetch_started = time.monotonic()
+    for i, (comp_id, tw) in enumerate(work, 1):
         stale = existing.get(comp_id, {}).get("pv") != PARSER_VERSION
         if (not force_refetch and not stale
                 and comp_id in existing and existing[comp_id].get("date")):
             pending.pop(comp_id, None)
             continue
-        got = fetch_tonamel(comp_id)
-        if not got:
+        if time.monotonic() - fetch_started > FETCH_TIME_BUDGET:
+            log(f"■ 取得は時間の上限({FETCH_TIME_BUDGET}秒)で切り上げ。"
+                f"残り{len(work) - i + 1}件は次回に回します")
+            break
+        status, html, url = fetch_tonamel_status(comp_id)
+        if status != 200:
+            if status:
+                log(f"  - {comp_id}: HTTP {status} (削除 or 非公開)")
             miss += 1
+            # 404を返し続ける控えは諦める（毎回取りに行って時間を使っていた）
+            if status == 404 and comp_id in pending:
+                n = int(pending[comp_id].get("_fails") or 0) + 1
+                if n >= PENDING_GIVE_UP:
+                    pending.pop(comp_id, None)
+                    STATS["pending_given_up"] = STATS.get("pending_given_up", 0) + 1
+                else:
+                    pending[comp_id]["_fails"] = n
             continue
-        html, url = got
         if save_raw:
             (RAW_DIR / f"{comp_id}.html").write_text(html, "utf-8")
         ev = build_event(comp_id, html, url, tw)
@@ -1641,6 +1786,12 @@ def main() -> int:
 
     save_pending(pending)
     log(f"■ 取得成功 {ok}件 / 失敗・スキップ {miss}件 / 未処理の控え {len(pending)}件")
+
+    # 掲載中の大会を一部ずつ取り直す（延期・タイトル変更・削除を反映する）
+    if not force_refetch:
+        just_fetched = {i for i, e in events.items()
+                        if e.get("collected_at", "")[:13] == datetime.now(JST).isoformat()[:13]}
+        refresh_existing(events, [i for i in refresh_block(existing) if i not in just_fetched])
 
     # Tonamel を使わず X だけで募集している大会も載せる
     if all_tweets:
@@ -1694,6 +1845,13 @@ def main() -> int:
         log(f"■ 主催者の他大会から地域を推定: {inferred}件")
 
     organizers = build_organizers(upcoming)
+
+    # 主催者の名簿（掲載中の大会が無くなっても忘れない）。collect_orgs.py が巡回に使う
+    org_registry = load_org_registry()
+    for e in events.values():
+        m = re.search(r"tonamel\.com/organization/([A-Za-z0-9]{4,12})", e.get("organizer_url") or "")
+        if m and e.get("kind") != "ポケカ以外":
+            org_registry[m.group(1)] = max(org_registry.get(m.group(1), ""), today)
     by_pref: dict[str, int] = {}
     for e in upcoming:
         by_pref[e.get("prefecture") or "不明"] = by_pref.get(e.get("prefecture") or "不明", 0) + 1
@@ -1708,6 +1866,7 @@ def main() -> int:
                 "events": upcoming,
                 "organizers": organizers,
                 "keymen_meta": _KEYMEN_META,
+                "org_registry": dict(sorted(org_registry.items())),
             },
             ensure_ascii=False,
             indent=2,

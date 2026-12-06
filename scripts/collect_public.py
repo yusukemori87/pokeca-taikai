@@ -50,8 +50,29 @@ NOT_AN_ID = {"index", "create", "search", "detail", "edit", "admin", "login",
 COMP_RE = re.compile(r"/competition/([A-Za-z0-9]{5,12})")
 
 
+# 一覧のカードには開催日が「2026/12/06(日)」の形で出ている。
+# 2026-12-06 追加: 朝の一覧には前日の大会が残っていて、毎時150件ほどの
+# 終わった大会を取りに行っていた。日付で先に弾く。
+CARD_DATE_RE = re.compile(r"(20\d\d)/(\d{1,2})/(\d{1,2})")
+CARD_DATES: dict[str, str] = {}
+
+
 def log(m: str) -> None:
     print(f"[{datetime.now(JST):%H:%M:%S}] {m}", flush=True)
+
+
+def card_dates(page) -> None:
+    try:
+        cards = page.eval_on_selector_all(
+            "a[href*='/competition/']",
+            "els => els.map(e => [e.getAttribute('href') || '', (e.innerText || '').slice(0, 300)])")
+    except Exception:  # noqa: BLE001
+        return
+    for href, text in cards:
+        m = COMP_RE.search(href or "")
+        d = CARD_DATE_RE.search(text or "")
+        if m and d:
+            CARD_DATES[m.group(1)] = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}"
 
 
 def collect(page, url: str) -> set[str]:
@@ -69,6 +90,7 @@ def collect(page, url: str) -> set[str]:
             log(f"  時間の上限に達したので {url} の巡回を切り上げます")
             break
         found = {c for c in COMP_RE.findall(page.content()) if c.lower() not in NOT_AN_ID}
+        card_dates(page)
         # 「もっと見る」系のボタンがあれば押す
         for label in ("もっと見る", "さらに表示", "次へ", "Load more", "More"):
             try:
@@ -85,6 +107,7 @@ def collect(page, url: str) -> set[str]:
             break            # 増えなくなったら終わり
         last = len(ids)
     ids |= {c for c in COMP_RE.findall(page.content()) if c.lower() not in NOT_AN_ID}
+    card_dates(page)
     log(f"  {url} -> 大会ID {len(ids)}件")
     return ids
 
@@ -130,8 +153,12 @@ def main() -> int:
     except Exception:  # noqa: BLE001
         pending = {}
 
+    today = datetime.now(JST).strftime("%Y-%m-%d")
+    past = {c for c in all_ids if CARD_DATES.get(c, "9999") < today}
+    if past:
+        log(f"  終わった大会 {len(past)}件は取りに行かない")
     added = 0
-    for cid in sorted(all_ids):
+    for cid in sorted(all_ids - past):
         if cid in known or cid in pending:
             continue
         pending[cid] = {"id": None, "text": "", "createdAt": "",
