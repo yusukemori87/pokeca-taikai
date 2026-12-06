@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-12-06T09:21:55.626311+09:00",
-  "events": 2278,
-  "organizers": 503,
+  "generated_at": "2026-12-07T07:38:28.212874+09:00",
+  "events": 2179,
+  "organizers": 502,
   "by_region": {
-    "北海道・東北": 254,
-    "関東": 975,
-    "甲信越": 18,
-    "北陸": 14,
-    "東海": 252,
-    "近畿": 288,
-    "中国": 173,
-    "四国": 9,
-    "九州・沖縄": 161
+    "北海道・東北": 243,
+    "関東": 960,
+    "甲信越": 17,
+    "北陸": 10,
+    "東海": 240,
+    "近畿": 273,
+    "中国": 162,
+    "四国": 8,
+    "九州・沖縄": 158
   },
   "findings": [
     {
       "level": "warn",
       "kind": "地域未判定",
-      "message": "43件の大会で都道府県が判定できていません。CITY_HINTS に地名を足すか、会場名の書き方を確認してください。",
+      "message": "40件の大会で都道府県が判定できていません。CITY_HINTS に地名を足すか、会場名の書き方を確認してください。",
       "ids": [
-        "cekmZ",
-        "Yv4lv",
-        "BH0bW",
-        "7IZDw",
-        "eF8Cn",
         "jZDND",
         "RO8tt",
+        "R04d5",
         "nNqph",
         "3Z8M9",
         "sHK6T",
         "q3zsE",
         "eaHBI",
         "khITz",
-        "Qug26",
         "hfE69",
         "Rbfbl",
-        "NrlEP",
+        "HEGvf",
         "77i3Q",
-        "16WED",
-        "wjIz7"
+        "wjIz7",
+        "snKHZ",
+        "9pGhO",
+        "Xz4Gv",
+        "WFrn6",
+        "WtjQX",
+        "hSWK7"
       ],
-      "count": 43
+      "count": 40
     },
     {
       "level": "warn",
       "kind": "参加費の抽出ミス",
-      "message": "10件の参加費が不自然です。",
+      "message": "13件の参加費が不自然です。",
       "ids": [
         "54SfV",
         "BXf0y",
@@ -53,46 +53,22 @@
         "rZd9s",
         "LBKQA",
         "vFm5C",
+        "9zEDG",
         "0FxHQ",
+        "UmmZh",
         "dh2ea",
         "d6vhp",
-        "BCrkD"
+        "BCrkD",
+        "zGrd4"
       ],
-      "count": 10
-    },
-    {
-      "level": "warn",
-      "kind": "取得に失敗し続けている",
-      "message": "36件がTonamelから取得できないまま残っています。削除済み・IDの誤抽出・アクセス制限のいずれかです。",
-      "ids": [
-        "XCtZO",
-        "ayNAn",
-        "spRA6",
-        "Nb74C",
-        "CWf19",
-        "CQ3g1",
-        "mlM4j",
-        "2drEa",
-        "c5OHM",
-        "frCgp",
-        "NM2uT",
-        "3mqIj",
-        "VdbCN",
-        "XjIxM",
-        "iPSas",
-        "F9I79",
-        "UNNhb",
-        "Ljsro",
-        "aysD2",
-        "0Vkll"
-      ],
-      "count": 36
+      "count": 13
     },
     {
       "level": "info",
       "kind": "登録キーマンの成果ゼロ",
-      "message": "12人の登録キーマンから大会が1件も取れていません。ハンドル違い、開催が先、または告知が別アカウントの可能性。",
+      "message": "13人の登録キーマンから大会が1件も取れていません。ハンドル違い、開催が先、または告知が別アカウントの可能性。",
       "ids": [
+        "deregmu_og",
         "tomoshibi_cup",
         "ISHIKAWAPOKECA",
         "kajipoke",
@@ -106,7 +82,7 @@
         "team__wassyoi",
         "moukahai"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "level": "error",
@@ -118,14 +94,14 @@
     {
       "level": "error",
       "kind": "主催者追跡が全滅",
-      "message": "28アカウントすべてから投稿を取得できていません。",
+      "message": "26アカウントすべてから投稿を取得できていません。",
       "ids": [],
       "count": 0
     },
     {
       "level": "warn",
       "kind": "除外しすぎの疑い",
-      "message": "233件を「ポケカ以外」として除外しました。本物の大会まで弾いていないか、除外ログを確認してください。",
+      "message": "34件を「ポケカ以外」として除外しました。本物の大会まで弾いていないか、除外ログを確認してください。",
       "ids": [],
       "count": 0
     }
