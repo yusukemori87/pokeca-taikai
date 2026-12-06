@@ -1,8 +1,14 @@
 {
   "tweets_total": 0,
   "tweets_from_organizers": 0,
-  "refresh_checked": 150,
-  "refresh_changed": 17,
+  "ポケカ以外として除外": 3,
+  "除外したタイトル": [
+    "カードショップ＠ほ～む。鹿児島店　第38回　ヴァイスシュヴァルツ薩摩杯",
+    "【非公認】デュエマBOX争奪戦",
+    "【非公認】デュエマBOX争奪戦"
+  ],
+  "refresh_checked": 147,
+  "refresh_changed": 8,
   "refresh_gone": 0,
-  "events_total": 2349
+  "events_total": 2353
 }
