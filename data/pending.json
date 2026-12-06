@@ -290,7 +290,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "ayNAn": {
   "type": "tweet",
@@ -583,7 +583,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "spRA6": {
   "id": null,
@@ -592,7 +592,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_public",
-  "_fails": 1
+  "_fails": 2
  },
  "Nb74C": {
   "id": null,
@@ -601,7 +601,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_public",
-  "_fails": 1
+  "_fails": 2
  },
  "CWf19": {
   "id": null,
@@ -610,7 +610,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_public",
-  "_fails": 1
+  "_fails": 2
  },
  "CQ3g1": {
   "type": "tweet",
@@ -1175,7 +1175,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "mlM4j": {
   "type": "tweet",
@@ -1776,7 +1776,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "2drEa": {
   "type": "tweet",
@@ -2671,7 +2671,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "c5OHM": {
   "type": "tweet",
@@ -3296,7 +3296,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "frCgp": {
   "type": "tweet",
@@ -4082,7 +4082,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "NM2uT": {
   "type": "tweet",
@@ -4281,7 +4281,7 @@
   "communityInfo": null,
   "article": null,
   "_trusted": true,
-  "_fails": 1
+  "_fails": 2
  },
  "3mqIj": {
   "type": "tweet",
@@ -4400,7 +4400,7 @@
   "communityInfo": null,
   "article": null,
   "_trusted": true,
-  "_fails": 1
+  "_fails": 2
  },
  "VdbCN": {
   "id": null,
@@ -4409,7 +4409,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "XjIxM": {
   "id": null,
@@ -4418,7 +4418,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "iPSas": {
   "type": "tweet",
@@ -5003,7 +5003,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "F9I79": {
   "type": "tweet",
@@ -5588,7 +5588,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "UNNhb": {
   "type": "tweet",
@@ -6173,7 +6173,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "Ljsro": {
   "type": "tweet",
@@ -6758,7 +6758,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "aysD2": {
   "type": "tweet",
@@ -7343,7 +7343,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "0Vkll": {
   "type": "tweet",
@@ -7928,7 +7928,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "5hLPM": {
   "type": "tweet",
@@ -8513,7 +8513,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "xCYiR": {
   "type": "tweet",
@@ -9098,7 +9098,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "HXrvm": {
   "type": "tweet",
@@ -9683,7 +9683,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "ZVfSZ": {
   "type": "tweet",
@@ -10268,7 +10268,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "jawz4": {
   "type": "tweet",
@@ -10397,7 +10397,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "2hacz": {
   "type": "tweet",
@@ -10982,7 +10982,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "CMIuF": {
   "type": "tweet",
@@ -11567,7 +11567,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "yHXAd": {
   "type": "tweet",
@@ -12152,7 +12152,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "hD1nx": {
   "type": "tweet",
@@ -12737,7 +12737,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "Y2iaj": {
   "type": "tweet",
@@ -13161,7 +13161,7 @@
   "isLimitedReply": false,
   "communityInfo": null,
   "article": null,
-  "_fails": 1
+  "_fails": 2
  },
  "PqhGL": {
   "id": null,
@@ -13170,7 +13170,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "Quzfv": {
   "id": null,
@@ -13179,7 +13179,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "ZrWoU": {
   "id": null,
@@ -13188,7 +13188,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "inuTl": {
   "id": null,
@@ -13197,7 +13197,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "pRwL1": {
   "id": null,
@@ -13206,7 +13206,7 @@
   "url": null,
   "author": {},
   "_source": "tonamel_org",
-  "_fails": 1
+  "_fails": 2
  },
  "BHVCZ": {
   "id": null,
@@ -13215,6 +13215,6 @@
   "url": null,
   "author": {},
   "_source": "tonamel_public",
-  "_fails": 1
+  "_fails": 2
  }
 }
