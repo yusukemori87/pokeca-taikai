@@ -1,8 +1,15 @@
 {
   "tweets_total": 0,
   "tweets_from_organizers": 0,
-  "refresh_checked": 145,
-  "refresh_changed": 19,
+  "ポケカ以外として除外": 4,
+  "除外したタイトル": [
+    "第10回デラン宅ポケポケCレギュ杯",
+    "カードショップ＠ほ～む。鹿児島店　第38回　ヴァイスシュヴァルツ薩摩杯",
+    "【非公認】デュエマBOX争奪戦",
+    "【非公認】デュエマBOX争奪戦"
+  ],
+  "refresh_checked": 149,
+  "refresh_changed": 14,
   "refresh_gone": 0,
-  "events_total": 2326
+  "events_total": 2329
 }
