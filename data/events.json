@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T10:29:07.451195+09:00",
+  "generated_at": "2026-12-08T11:33:01.216813+09:00",
   "count": 2148,
   "horizon": "2027-03-13",
   "by_prefecture": {
@@ -11195,7 +11195,7 @@
       "address": "愛知県高浜市青木町6丁目1-15",
       "online": false,
       "fee": null,
-      "capacity": 32,
+      "capacity": 36,
       "prize": "オーガナイザープロモ 1パック・定員 32名",
       "format": "スタンダード",
       "kind": "自主大会",
