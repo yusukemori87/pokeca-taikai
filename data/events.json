@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:39:59.778052+09:00",
+  "generated_at": "2026-12-08T09:47:35.749932+09:00",
   "count": 2147,
   "horizon": "2027-03-13",
   "by_prefecture": {
@@ -11821,7 +11821,7 @@
       "address": "埼玉県川口市赤井490-1",
       "online": false,
       "fee": "200円",
-      "capacity": 54,
+      "capacity": 64,
       "prize": null,
       "format": "スタンダード",
       "kind": "交流会",
