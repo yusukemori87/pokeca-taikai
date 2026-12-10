@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-10T08:27:30.309212+09:00",
-  "count": 2090,
+  "generated_at": "2026-12-10T09:53:58.706842+09:00",
+  "count": 2091,
   "horizon": "2027-03-15",
   "by_prefecture": {
     "東京都": 575,
     "福岡県": 125,
-    "千葉県": 112,
+    "千葉県": 113,
     "大阪府": 108,
     "愛知県": 92,
     "茨城県": 91,
@@ -1383,7 +1383,7 @@
       "title": "12/10 ハレツーバトル",
       "url": "https://tonamel.com/competition/3Z2Sd",
       "date": "2026-12-10",
-      "start_time": "18:00",
+      "start_time": "18:05",
       "prefecture": "石川県",
       "venue": "晴れる屋2 金沢店",
       "address": "石川県金沢市竪町45-2 CoCoTTo KANAZAWA 2F",
@@ -12923,6 +12923,31 @@
       "pv": 7,
       "tweeted_at": "2026-12-04T15:36:22.135552+09:00",
       "collected_at": "2026-12-04T15:36:22.136076+09:00"
+    },
+    {
+      "id": "igVWV",
+      "title": "ポケらぼ杯vol.8",
+      "url": "https://tonamel.com/competition/igVWV",
+      "date": "2026-12-14",
+      "start_time": "18:00",
+      "prefecture": "千葉県",
+      "venue": "文教堂浦安西友店",
+      "address": "〒279-0002 千葉県浦安市北栄１丁目１３−２５ パート２ ４階 ",
+      "online": false,
+      "fee": "800円",
+      "capacity": 20,
+      "prize": null,
+      "format": "スタンダード",
+      "kind": "自主大会",
+      "organizer_url": "https://tonamel.com/organization/NwYRV",
+      "summary": "ポケらぼ杯を主催させていただきますひなたと申します。今回ポケらぼ杯を開催します。\"開催日\"2026年12月14日（月） 18時00分〜20時30分\"ルール\"スタンダードレギュレーション(開催日当日までのカードを使用可能)25分スイスドロー４回戦※参加人数により景品、対戦回数が変動する可能性があります。会場 :文教堂浦安西友店様 デュエルスペース 参加費:800円\"時間切れについて\"制限時間になった",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "ひなた",
+      "pv": 7,
+      "tweeted_at": "2026-12-10T09:50:41.162989+09:00",
+      "collected_at": "2026-12-10T09:50:41.178454+09:00"
     },
     {
       "id": "UdknU",
@@ -35818,7 +35843,7 @@
     },
     {
       "id": "1SPNM",
-      "title": "【サニメン先行受付中】サニチャンクリスマスイベント（オープン）",
+      "title": "サニチャンクリスマスイベント（オープン）",
       "url": "https://tonamel.com/competition/1SPNM",
       "date": "2026-12-25",
       "start_time": "18:00",
@@ -48398,7 +48423,8 @@
       "organizer_name": "晴れる屋2水戸店",
       "pv": 7,
       "tweeted_at": "2026-11-22T00:29:56.652316+09:00",
-      "collected_at": "2026-11-22T00:29:56.652796+09:00"
+      "collected_at": "2026-11-22T00:29:56.652796+09:00",
+      "gone_count": 1
     },
     {
       "id": "srv3E",
@@ -57935,6 +57961,7 @@
     "NfHmt": "2026-12-10",
     "NhhFN": "2026-12-07",
     "NiajN": "2026-12-10",
+    "NwYRV": "2026-12-10",
     "NxI1j": "2026-12-07",
     "OImI7": "2026-12-10",
     "OKrln": "2026-12-07",
