@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T19:31:57.747572+09:00",
-  "count": 2177,
+  "generated_at": "2026-12-10T20:29:48.863013+09:00",
+  "count": 2178,
   "horizon": "2027-03-15",
   "by_prefecture": {
-    "東京都": 629,
+    "東京都": 630,
     "福岡県": 125,
     "千葉県": 115,
     "大阪府": 108,
@@ -35444,7 +35444,7 @@
     },
     {
       "id": "z7YSK",
-      "title": "12/25　ふらっとポケカ交流会 ポケカ30th記念Ver",
+      "title": "12/25　クリスマスふらっとポケカ交流会",
       "url": "https://tonamel.com/competition/z7YSK",
       "date": "2026-12-25",
       "start_time": "14:00",
@@ -53915,6 +53915,31 @@
       "pv": 7,
       "tweeted_at": "2026-11-29T02:46:47.402750+09:00",
       "collected_at": "2026-11-29T02:46:47.403990+09:00"
+    },
+    {
+      "id": "dnpFX",
+      "title": "UNION ARINA Ikebukuro3on3 2027　1st",
+      "url": "https://tonamel.com/competition/dnpFX",
+      "date": "2027-01-30",
+      "start_time": "11:00",
+      "prefecture": "東京都",
+      "venue": "ドラゴンスター池袋店",
+      "address": "東京都豊島区東池袋1丁目30-6 セイコーサンシャインビルⅫ 4F",
+      "online": false,
+      "fee": "6,000円",
+      "capacity": 32,
+      "prize": "優勝：〕魔法科高校の劣等生いちご100%各3BOX〔",
+      "format": "その他",
+      "kind": "ショップ主催",
+      "organizer_url": "https://tonamel.com/organization/G91Jr",
+      "summary": "【大会概要】〔参加に際しての注意事項〕無断キャンセル、当日の運営の妨げとなる行為、悪質な行為、非紳士的な行為を行った方は今後の参加をお断りさせて頂く場合がございます。〔開催日時〕1/30（土）11：00〔受付〕10：30～11：00〔開催会場〕ドラゴンスター池袋店〔定員〕32チーム（96名）〔形式〕【予選スイスドロー最大5回戦】＋【決勝トーナメント3回戦】〔参加費〕6000円（1チーム）〔事前エン",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "ドラゴンスター池袋店",
+      "pv": 7,
+      "tweeted_at": "2026-12-10T20:28:44.398250+09:00",
+      "collected_at": "2026-12-10T20:28:44.400283+09:00"
     },
     {
       "id": "E3aY6",
