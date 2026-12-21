@@ -1,8 +1,13 @@
 {
   "tweets_total": 0,
   "tweets_from_organizers": 0,
-  "refresh_checked": 150,
+  "ポケカ以外として除外": 2,
+  "除外したタイトル": [
+    "ＴＳＵＴＡＹＡ宮古店主催ワンピースカードＢＯＸ争奪戦",
+    "ＴＳＵＴＡＹＡ宮古店主催ワンピースカードＢＯＸ争奪戦"
+  ],
+  "refresh_checked": 148,
   "refresh_changed": 0,
-  "refresh_gone": 0,
-  "events_total": 2259
+  "refresh_gone": 1,
+  "events_total": 2261
 }
