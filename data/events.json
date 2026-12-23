@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:36:16.875445+09:00",
+  "generated_at": "2026-12-24T01:29:27.238228+09:00",
   "count": 2316,
   "horizon": "2027-03-29",
   "by_prefecture": {
@@ -6540,7 +6540,7 @@
       "address": "〒310-0015 茨城県水戸市宮町１丁目３−３８ 中村ビル 301",
       "online": false,
       "fee": "890円",
-      "capacity": 18,
+      "capacity": 16,
       "prize": null,
       "format": "その他",
       "kind": "ショップ主催",
