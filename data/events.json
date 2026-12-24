@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:28:41.787966+09:00",
+  "generated_at": "2026-12-25T07:28:55.327578+09:00",
   "count": 2419,
   "horizon": "2027-03-30",
   "by_prefecture": {
@@ -22560,8 +22560,8 @@
       "date": "2027-01-04",
       "start_time": "14:00",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "890円",
       "capacity": 16,
@@ -35017,8 +35017,8 @@
       "date": "2027-01-12",
       "start_time": "18:30",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
