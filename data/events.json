@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:27:16.637315+09:00",
+  "generated_at": "2026-12-25T03:29:14.658533+09:00",
   "count": 2419,
   "horizon": "2027-03-30",
   "by_prefecture": {
@@ -4584,8 +4584,8 @@
       "date": "2026-12-26",
       "start_time": "14:00",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
@@ -5835,7 +5835,7 @@
       "start_time": "18:00",
       "prefecture": "東京都",
       "venue": "ハレツー町田",
-      "address": null,
+      "address": "東京都町田市原町田6-6-14 町田ジョルナB1",
       "online": false,
       "fee": "6,000円",
       "capacity": 32,
@@ -9479,7 +9479,8 @@
       "organizer_name": "ハレツー 町田店",
       "pv": 7,
       "tweeted_at": "2026-12-20T19:23:46.701201+09:00",
-      "collected_at": "2026-12-20T19:23:46.701591+09:00"
+      "collected_at": "2026-12-20T19:23:46.701591+09:00",
+      "gone_count": 1
     },
     {
       "id": "LWUsg",
@@ -13960,7 +13961,8 @@
       "organizer_name": "ハレツー 町田店",
       "pv": 7,
       "tweeted_at": "2026-12-20T19:23:47.990944+09:00",
-      "collected_at": "2026-12-20T19:23:47.991359+09:00"
+      "collected_at": "2026-12-20T19:23:47.991359+09:00",
+      "gone_count": 1
     },
     {
       "id": "sVfwa",
@@ -17441,7 +17443,8 @@
       "organizer_name": "ハレツー 町田店",
       "pv": 7,
       "tweeted_at": "2026-12-20T19:23:45.401611+09:00",
-      "collected_at": "2026-12-20T19:23:45.401915+09:00"
+      "collected_at": "2026-12-20T19:23:45.401915+09:00",
+      "gone_count": 1
     },
     {
       "id": "28Rqd",
@@ -58517,8 +58520,8 @@
       "date": "2027-01-30",
       "start_time": "18:30",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
