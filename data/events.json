@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:31:51.941647+09:00",
+  "generated_at": "2026-12-24T12:30:24.012750+09:00",
   "count": 2320,
   "horizon": "2027-03-29",
   "by_prefecture": {
@@ -15796,8 +15796,8 @@
       "date": "2026-12-29",
       "start_time": "18:00",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
@@ -17522,8 +17522,8 @@
       "date": "2026-12-30",
       "start_time": "14:00",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
@@ -18839,7 +18839,8 @@
       "organizer_name": "トレカキャンプ横浜店",
       "pv": 7,
       "tweeted_at": "2026-12-21T21:29:24.483682+09:00",
-      "collected_at": "2026-12-21T21:29:24.484266+09:00"
+      "collected_at": "2026-12-21T21:29:24.484266+09:00",
+      "gone_count": 1
     },
     {
       "id": "iljUI",
@@ -35985,8 +35986,8 @@
       "date": "2027-01-13",
       "start_time": "18:30",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
