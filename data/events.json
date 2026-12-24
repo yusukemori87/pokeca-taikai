@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:27:40.085287+09:00",
+  "generated_at": "2026-12-24T23:28:05.619032+09:00",
   "count": 2520,
   "horizon": "2027-03-29",
   "by_prefecture": {
@@ -975,7 +975,8 @@
       "organizer_name": "トレカショップなかよし",
       "pv": 7,
       "tweeted_at": "2026-11-30T21:33:54.617558+09:00",
-      "collected_at": "2026-11-30T21:33:54.705970+09:00"
+      "collected_at": "2026-11-30T21:33:54.705970+09:00",
+      "gone_count": 1
     },
     {
       "id": "NOcew",
@@ -12169,7 +12170,7 @@
       "address": "山口県山口市幸町3－50",
       "online": false,
       "fee": "気合定員 28名制限時間 25分制限時間が過ぎた場合は後攻の",
-      "capacity": 28,
+      "capacity": 30,
       "prize": null,
       "format": "その他",
       "kind": "ショップ主催",
@@ -14525,7 +14526,7 @@
       "address": "大阪府高槻市天神町１丁目1-10 2階",
       "online": false,
       "fee": "1,500円",
-      "capacity": 54,
+      "capacity": 56,
       "prize": null,
       "format": "その他",
       "kind": "自主大会",
@@ -19214,7 +19215,8 @@
       "organizer_name": "ハレツー 町田店",
       "pv": 7,
       "tweeted_at": "2026-12-20T19:23:34.882264+09:00",
-      "collected_at": "2026-12-20T19:23:34.882695+09:00"
+      "collected_at": "2026-12-20T19:23:34.882695+09:00",
+      "gone_count": 1
     },
     {
       "id": "r5YkW",
@@ -28354,8 +28356,8 @@
       "date": "2027-01-06",
       "start_time": "18:30",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
@@ -35936,8 +35938,8 @@
       "date": "2027-01-11",
       "start_time": "14:30",
       "prefecture": "東京都",
-      "venue": null,
-      "address": null,
+      "venue": "晴れる屋2　新宿マルイメン店",
+      "address": "〒160-0022 東京都新宿区新宿5-16-4 新宿マルイ メン 5階",
       "online": false,
       "fee": "300円",
       "capacity": 16,
@@ -44679,7 +44681,8 @@
       "organizer_name": "晴れる屋2 秋葉原タワー店　",
       "pv": 7,
       "tweeted_at": "2026-12-19T17:24:08.136036+09:00",
-      "collected_at": "2026-12-19T17:24:08.136475+09:00"
+      "collected_at": "2026-12-19T17:24:08.136475+09:00",
+      "gone_count": 1
     },
     {
       "id": "qHLxL",
