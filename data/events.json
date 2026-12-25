@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:27:46.423336+09:00",
+  "generated_at": "2026-12-26T07:27:25.267478+09:00",
   "count": 2550,
   "horizon": "2027-03-31",
   "by_prefecture": {
@@ -4443,7 +4443,7 @@
       "address": "250-0106 神奈川県 南足柄市怒田2805-5",
       "online": false,
       "fee": "100円",
-      "capacity": 30,
+      "capacity": 28,
       "prize": null,
       "format": "スタンダード",
       "kind": "自主大会",
