@@ -10,6 +10,7 @@ twitterapi.io が使える状態かを1時間ごとに確認する。
 ヒットして当然の一般的なキーワード。両方とも空なら異常とみなす。
 
 結果は data/api_status.json に残す。
+サービス終了が明示されたときは、その結果を保持して以後のリクエストを止める。
 「異常 → 正常」に変わったときだけ .trigger を更新して収集を自動再開する。
 """
 
@@ -49,14 +50,25 @@ def probe(light: bool = False) -> dict:
 
     def get(url, params):
         try:
-            r = requests.get(url, params=params, headers={"X-API-Key": KEY}, timeout=30)
-            return r.status_code, (r.json() if r.headers.get(
+            r = requests.get(url, params=params, headers={"X-API-Key": KEY}, timeout=30,
+                             allow_redirects=False)
+            body = (r.json() if r.headers.get(
                 "content-type", "").startswith("application/json") else {})
+            return r.status_code, body if isinstance(body, dict) else {}
         except Exception as e:  # noqa: BLE001
             return None, {"_err": str(e)[:120]}
 
+    def discontinued(status, body):
+        # 個別の投稿の削除や一時的な障害では、次回の確認を止めない。
+        if status == 410 and body.get("code") == "service_discontinued":
+            out.update(ok=False, reason="service_discontinued")
+            return True
+        return False
+
     st, b = get(BY_ID, {"tweet_ids": PROBE_TWEET})
     out["by_id"] = {"status": st, "n": len(b.get("tweets") or [])}
+    if discontinued(st, b):
+        return out
     if light:
         out["ok"] = bool(out["by_id"]["n"])
         return out
@@ -64,11 +76,15 @@ def probe(light: bool = False) -> dict:
     time.sleep(6)
     st, b = get(SEARCH, {"query": f"{PROBE_QUERY} since:{since}", "queryType": "Latest"})
     out["search"] = {"status": st, "n": len(b.get("tweets") or [])}
+    if discontinued(st, b):
+        return out
     time.sleep(6)
 
     st, b = get(TIMELINE, {"userName": PROBE_HANDLE})
     tws = (b.get("data") or {}).get("tweets") if isinstance(b.get("data"), dict) else None
     out["timeline"] = {"status": st, "n": len(tws or b.get("tweets") or [])}
+    if discontinued(st, b):
+        return out
 
     # 検索かタイムラインのどちらかが結果を返せば「使える」とみなす
     out["ok"] = bool(out["search"]["n"] or out["timeline"]["n"])
@@ -87,6 +103,10 @@ def main() -> int:
     except Exception:  # noqa: BLE001
         pass
 
+    if prev.get("reason") == "service_discontinued":
+        print("twitterapi.io はサービスを終了したため、再確認を省略します。")
+        return 0
+
     was_ok = bool(prev.get("ok"))
     # 前回正常なら軽い確認だけ。異常を検知したら次の回から詳しい確認に戻る
     cur = probe(light=was_ok)
@@ -94,6 +114,10 @@ def main() -> int:
     cur["recovered"] = (not was_ok) and cur["ok"]
     (DATA / "api_status.json").write_text(
         json.dumps(cur, ensure_ascii=False, indent=2), "utf-8")
+
+    if cur.get("reason") == "service_discontinued":
+        print("twitterapi.io はサービスを終了しました（HTTP 410）。自動復旧の確認を停止します。")
+        return 0
 
     mark = "正常" if cur["ok"] else "異常（成功応答だが中身が空）"
     print(f"[{cur['checked_at'][:16]}] twitterapi.io: {mark}")
