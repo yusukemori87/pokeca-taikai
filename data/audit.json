@@ -1,36 +1,24 @@
 {
-  "generated_at": "2026-12-27T07:37:32.411182+09:00",
-  "events": 2466,
+  "generated_at": "2026-12-28T07:37:03.598055+09:00",
+  "events": 2400,
   "organizers": 501,
   "by_region": {
-    "北海道・東北": 296,
-    "関東": 1290,
-    "甲信越": 20,
-    "北陸": 7,
-    "東海": 182,
-    "近畿": 260,
-    "中国": 148,
-    "四国": 12,
-    "九州・沖縄": 183
+    "北海道・東北": 309,
+    "関東": 1244,
+    "甲信越": 18,
+    "北陸": 6,
+    "東海": 185,
+    "近畿": 240,
+    "中国": 140,
+    "四国": 11,
+    "九州・沖縄": 172
   },
   "findings": [
     {
       "level": "warn",
       "kind": "地域未判定",
-      "message": "50件の大会で都道府県が判定できていません。CITY_HINTS に地名を足すか、会場名の書き方を確認してください。",
+      "message": "57件の大会で都道府県が判定できていません。CITY_HINTS に地名を足すか、会場名の書き方を確認してください。",
       "ids": [
-        "J7cEE",
-        "bXxQ7",
-        "HHp9C",
-        "C7GCl",
-        "8alYl",
-        "DDdfz",
-        "MMHtA",
-        "snzUS",
-        "KLpCK",
-        "yTyJL",
-        "DV97p",
-        "olx2f",
         "SffWf",
         "TCMP2",
         "a5Noq",
@@ -38,19 +26,27 @@
         "jipKW",
         "JW03L",
         "iljUI",
-        "OvXsX"
+        "OvXsX",
+        "Egxdd",
+        "bI5X2",
+        "1du2y",
+        "3bv3H",
+        "UqqBc",
+        "l7ffz",
+        "Va0Ff",
+        "CmeDx",
+        "6quIK",
+        "qmQjZ",
+        "et6L6",
+        "am5QC"
       ],
-      "count": 50
+      "count": 57
     },
     {
       "level": "warn",
       "kind": "参加費の抽出ミス",
-      "message": "13件の参加費が不自然です。",
+      "message": "9件の参加費が不自然です。",
       "ids": [
-        "9zEDG",
-        "0FxHQ",
-        "UmmZh",
-        "67L8Q",
         "dh2ea",
         "d6vhp",
         "aFUtv",
@@ -61,29 +57,31 @@
         "BCrkD",
         "zGrd4"
       ],
-      "count": 13
+      "count": 9
     },
     {
       "level": "info",
       "kind": "登録キーマンの成果ゼロ",
-      "message": "14人の登録キーマンから大会が1件も取れていません。ハンドル違い、開催が先、または告知が別アカウントの可能性。",
+      "message": "16人の登録キーマンから大会が1件も取れていません。ハンドル違い、開催が先、または告知が別アカウントの可能性。",
       "ids": [
         "deregmu_og",
         "tomoshibi_cup",
         "ISHIKAWAPOKECA",
         "kajipoke",
         "koshigym0428",
+        "ohara_las_0123",
         "nanase_cup",
         "miracle_twin",
         "hokkaidoPTCG",
         "torepoinfo",
+        "SHIMA_PCG",
         "OP01_soda",
         "nrissgn913",
         "team__wassyoi",
         "moukahai",
         "consomme_pokeca"
       ],
-      "count": 14
+      "count": 16
     },
     {
       "level": "error",
@@ -102,7 +100,7 @@
     {
       "level": "warn",
       "kind": "除外しすぎの疑い",
-      "message": "14件を「ポケカ以外」として除外しました。本物の大会まで弾いていないか、除外ログを確認してください。",
+      "message": "12件を「ポケカ以外」として除外しました。本物の大会まで弾いていないか、除外ログを確認してください。",
       "ids": [],
       "count": 0
     }
