@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T21:33:54.210584+09:00",
-  "count": 2470,
+  "generated_at": "2026-12-28T22:28:54.305850+09:00",
+  "count": 2471,
   "horizon": "2027-04-02",
   "by_prefecture": {
     "東京都": 827,
@@ -18,8 +18,8 @@
     "不明": 62,
     "静岡県": 55,
     "青森県": 34,
+    "オンライン": 26,
     "神奈川県": 26,
-    "オンライン": 25,
     "兵庫県": 22,
     "広島県": 21,
     "沖縄県": 16,
@@ -2327,7 +2327,8 @@
       "organizer_name": "福与喫茶",
       "pv": 7,
       "tweeted_at": "2026-12-25T15:33:35.316726+09:00",
-      "collected_at": "2026-12-25T15:33:35.317517+09:00"
+      "collected_at": "2026-12-25T15:33:35.317517+09:00",
+      "gone_count": 1
     },
     {
       "id": "IEjjX",
@@ -16211,6 +16212,31 @@
       "pv": 7,
       "tweeted_at": "2026-12-10T18:33:01.314830+09:00",
       "collected_at": "2026-12-10T18:33:01.315543+09:00"
+    },
+    {
+      "id": "8eMbG",
+      "title": "ちーむだぶるえ～　のイベント",
+      "url": "https://tonamel.com/competition/8eMbG",
+      "date": "2027-01-04",
+      "start_time": "21:00",
+      "prefecture": "オンライン",
+      "venue": null,
+      "address": null,
+      "online": true,
+      "fee": null,
+      "capacity": 10,
+      "prize": null,
+      "format": "その他",
+      "kind": "自主大会",
+      "organizer_url": "https://tonamel.com/organization/VCYQd",
+      "summary": "ちーむだぶるえ～ のイベント - Tonamel",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "ちーむだぶるえ～　",
+      "pv": 7,
+      "tweeted_at": "2026-12-28T22:25:49.369482+09:00",
+      "collected_at": "2026-12-28T22:25:49.410477+09:00"
     },
     {
       "id": "VDkmL",
