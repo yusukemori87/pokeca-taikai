@@ -1,14 +1,9 @@
 {
   "tweets_total": 0,
   "tweets_from_organizers": 0,
-  "ポケカ以外として除外": 3,
-  "除外したタイトル": [
-    "第7回遊戯交流会",
-    "第11回倉庫杯",
-    "第1回大倉庫杯"
-  ],
-  "refresh_checked": 150,
+  "pending_given_up": 1,
+  "refresh_checked": 149,
   "refresh_changed": 0,
-  "refresh_gone": 0,
+  "refresh_gone": 1,
   "events_total": 2332
 }
