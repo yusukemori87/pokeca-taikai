@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T21:33:01.537135+09:00",
-  "count": 2445,
+  "generated_at": "2026-12-29T22:28:18.936752+09:00",
+  "count": 2446,
   "horizon": "2027-04-03",
   "by_prefecture": {
     "東京都": 803,
@@ -12,7 +12,7 @@
     "宮城県": 112,
     "岡山県": 108,
     "京都府": 103,
-    "大阪府": 99,
+    "大阪府": 100,
     "北海道": 81,
     "静岡県": 73,
     "福島県": 73,
@@ -11757,7 +11757,8 @@
       "organizer_name": "Theトレカ行橋まんさくタウン店",
       "pv": 7,
       "tweeted_at": "2026-12-27T17:25:58.923767+09:00",
-      "collected_at": "2026-12-27T17:25:58.942520+09:00"
+      "collected_at": "2026-12-27T17:25:58.942520+09:00",
+      "gone_count": 1
     },
     {
       "id": "UqqBc",
@@ -45797,7 +45798,7 @@
     },
     {
       "id": "5beQV",
-      "title": "俺たちのCL in浜松　DAY2のイベント",
+      "title": "俺たちのCL in浜松　DAY2",
       "url": "https://tonamel.com/competition/5beQV",
       "date": "2027-01-23",
       "start_time": "10:50",
@@ -45815,7 +45816,7 @@
       "source_tweet_url": null,
       "organizer_handle": null,
       "announced_by": null,
-      "organizer_name": "俺たちのCL in浜松　DAY2",
+      "organizer_name": "JRポケカ同好会",
       "pv": 7,
       "tweeted_at": "2026-12-29T17:28:41.710358+09:00",
       "collected_at": "2026-12-29T17:28:41.711110+09:00"
@@ -58371,6 +58372,31 @@
       "pv": 7,
       "tweeted_at": "2026-12-25T18:26:42.639230+09:00",
       "collected_at": "2026-12-25T18:26:42.639592+09:00"
+    },
+    {
+      "id": "grTa3",
+      "title": "【1月】ウィクロスセレモニー",
+      "url": "https://tonamel.com/competition/grTa3",
+      "date": "2027-01-31",
+      "start_time": "12:30",
+      "prefecture": "大阪府",
+      "venue": "ドラゴンスター日本橋３号店",
+      "address": "大阪府 大阪市浪速区敷津東２丁目１−５",
+      "online": false,
+      "fee": "200円",
+      "capacity": 32,
+      "prize": null,
+      "format": "その他",
+      "kind": "ショップ主催",
+      "organizer_url": "https://tonamel.com/organization/sEGfR",
+      "summary": "ドラゴンスター日本橋3号店参加受付ページです☆※【先着事前受付】となります！---------------------------------------------------------------【開催日】1月31日(日) 12：30より開始定員：32名（トナメルにて先着受付）参加費：200円--------------------------------------------------",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "ドラゴンスター日本橋３号店",
+      "pv": 7,
+      "tweeted_at": "2026-12-29T22:25:00.711087+09:00",
+      "collected_at": "2026-12-29T22:25:00.712767+09:00"
     },
     {
       "id": "Ft30J",
