@@ -1,20 +1,8 @@
 {
   "tweets_total": 0,
   "tweets_from_organizers": 0,
-  "ポケカ以外として除外": 9,
-  "除外したタイトル": [
-    "第7回遊戯交流会",
-    "紙屋敷MTG PWS プレンズウォーカーフレンドリーシリーズ(１月２３日　土）",
-    "【デュエマ】ガチデュエバトル inワーテル柏駅前",
-    "【デュエマ】ガチデュエバトル inワーテル柏駅前",
-    "第11回倉庫杯",
-    "【デュエマ】ガチデュエバトル inワーテル柏駅前",
-    "第1回大倉庫杯",
-    "紙屋敷MTG PWS プレンズウォーカーフレンドリーシリーズ(１月25日　月）",
-    "【デュエマ】ガチデュエバトル inワーテル柏駅前"
-  ],
-  "refresh_checked": 150,
-  "refresh_changed": 3,
+  "refresh_checked": 149,
+  "refresh_changed": 2,
   "refresh_gone": 0,
-  "events_total": 2453
+  "events_total": 2454
 }
