@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T13:30:16.093200+09:00",
+  "generated_at": "2027-01-01T14:29:49.090787+09:00",
   "count": 2317,
   "horizon": "2027-04-06",
   "by_prefecture": {
@@ -5365,7 +5365,7 @@
       "venue": "カードショップ燈桜",
       "address": "317-0064 茨城県日立市神峰町1-10-4",
       "online": false,
-      "fee": "無料",
+      "fee": "300円",
       "capacity": 16,
       "prize": null,
       "format": "その他",
@@ -20023,7 +20023,7 @@
       "venue": "カードショップ燈桜",
       "address": "317-0064 茨城県日立市神峰町1-10-4",
       "online": false,
-      "fee": "無料",
+      "fee": "300円",
       "capacity": 16,
       "prize": null,
       "format": "その他",
