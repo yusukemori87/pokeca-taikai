@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T00:28:04.238741+09:00",
-  "count": 2295,
+  "generated_at": "2027-01-02T01:28:02.579769+09:00",
+  "count": 2296,
   "horizon": "2027-04-07",
   "by_prefecture": {
-    "東京都": 721,
+    "東京都": 722,
     "千葉県": 141,
     "茨城県": 125,
     "福岡県": 116,
@@ -9282,6 +9282,31 @@
       "collected_at": "2026-12-31T19:24:44.654009+09:00"
     },
     {
+      "id": "cY4EJ",
+      "title": "1/6（水）トレーナーズリーグ（オープンリーグ）",
+      "url": "https://tonamel.com/competition/cY4EJ",
+      "date": "2027-01-06",
+      "start_time": "14:00",
+      "prefecture": "東京都",
+      "venue": "カードショップポンポコ",
+      "address": "東京都千代田区外神田1-2-14 紀伊國屋ビル1F",
+      "online": false,
+      "fee": "300円",
+      "capacity": 32,
+      "prize": null,
+      "format": "スタンダード",
+      "kind": "ショップ主催",
+      "organizer_url": "https://tonamel.com/organization/7U5kZ",
+      "summary": "記載されております概要欄を必ずご確認の上、ご参加くださいますよう、よろしくお願いいたします。●イベント形式全勝者が決定するまでのスイスドロー最大５回戦●レギュレーションスタンダード（オープン）●参加費300●試合時間 / 勝敗について１試合の制限時間：25分制限時間を過ぎても決着が付いていない場合、以下の通りにゲームを続行し、勝敗を決定してください。・制限時間終了時が先攻プレイヤー後攻のプレイヤー",
+      "source_tweet_url": null,
+      "organizer_handle": null,
+      "announced_by": null,
+      "organizer_name": "カードショップポンポコ",
+      "pv": 7,
+      "tweeted_at": "2027-01-02T01:24:44.818519+09:00",
+      "collected_at": "2027-01-02T01:24:44.852737+09:00"
+    },
+    {
       "id": "K2fjm",
       "title": "【公認】ジムバトル【プレイジムTOKYO】",
       "url": "https://tonamel.com/competition/K2fjm",
@@ -15130,7 +15155,8 @@
       "organizer_name": "晴れる屋2 高田馬場店",
       "pv": 7,
       "tweeted_at": "2026-12-22T14:26:35.488437+09:00",
-      "collected_at": "2026-12-22T14:26:35.489133+09:00"
+      "collected_at": "2026-12-22T14:26:35.489133+09:00",
+      "gone_count": 1
     },
     {
       "id": "0rV8j",
@@ -27954,7 +27980,7 @@
       "format": "スタンダード",
       "kind": "自主大会",
       "organizer_url": "https://tonamel.com/organization/kHuAl",
-      "summary": "《ごあいさつ》みんなで楽しく、本気のバトル！その名も『ドンドンだいこ杯』！おまつりのようにみんなでワイワイ楽しく、かつ本気のバトルを楽しめるイベントを目指しております。主催 みやこ(@kyo_miyako_sub)運営協力 日野ヤヨイ(@gggbababa2nd) コウシ(@2koushi2) ゆきち(@km333_q)公認ジャッジ きみどり(@7_mizukimidori) カビゴン武山(@Ba",
+      "summary": "《ごあいさつ》みんなで楽しく、本気のバトル！その名も『ドンドンだいこ杯』！おまつりのようにみんなでワイワイ楽しく、かつ本気のバトルを楽しめるイベントを目指しております。主催 みやこ(@kyo_miyako_sub)運営協力 日野ヤヨイ(@gggbababa2nd) コウシ(@2koushi2) ゆきち(@km333_q)公認ジャッジ きみどり(@7_mizukimidori)《大会概要》日時:1月",
       "source_tweet_url": null,
       "organizer_handle": null,
       "announced_by": null,
@@ -62911,6 +62937,7 @@
     "7JPoT": "2027-01-02",
     "7JQG5": "2027-01-02",
     "7MNdV": "2026-12-30",
+    "7U5kZ": "2027-01-02",
     "7WST9": "2026-12-27",
     "7dVsW": "2026-12-14",
     "7eCUR": "2026-12-13",
